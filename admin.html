@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buyurtmalar — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --white:#fff;--cream:#fbf8f1;--black:#0d0c0a;--ink:#1b1913;--muted:#5f5849;--line:#e9dfc8;
+  --gold:#c6a052;--gold-deep:#8f6c22;--gold-light:#ecd59a;
+  --gold-grad:linear-gradient(135deg,#8f6c22 0%,#c6a052 30%,#f1dc9c 50%,#c6a052 70%,#8f6c22 100%);
+  --display:"Cormorant Garamond",Georgia,serif;--body:"Montserrat",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;font-variant-numeric:lining-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--black);color:var(--white);border-bottom:2px solid var(--gold)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:28px;margin:0;font-weight:700}
+h1 span{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font:600 14px var(--body);border:1.5px solid transparent;cursor:pointer;text-decoration:none}
+.btn-gold{background:var(--gold-grad);color:var(--black)}
+.btn-line{border-color:var(--gold);color:var(--gold-light);background:transparent}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-block:28px 60px}
+.login{max-width:400px;margin:60px auto;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px}
+.login h2{font-family:var(--display);font-size:30px;margin:0}
+.login p{margin:0;color:var(--muted);font-size:14px}
+input,select{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);width:100%;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--gold);background:var(--white)}
+.msg{padding:12px 14px;border-radius:12px;font-size:14px}
+.msg.err{background:#fdf0ee;color:#8a2a1c}
+.msg.warn{background:#fff7e3;color:#6b4e0e;border:1px solid #f0dca6;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-size:34px;line-height:1}
+.stat span{color:var(--muted);font-size:13px}
+.stat.alert b{color:#a3321f}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);font:600 13px var(--body);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--gold-light);border-color:var(--black)}
+.tools input{max-width:280px;margin-left:auto;padding:9px 14px;font-size:15px}
+@media (max-width:640px){.tools input{max-width:none;margin-left:0}}
+.list{display:grid;gap:12px}
+.item{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px 18px}
+.item.done{border-left-color:#bdb6a6;opacity:.78}
+.item.late{border-left-color:#c0432b}
+.item>*{min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--black);color:var(--gold-light)}
+.tpl{font-weight:600;color:var(--gold-deep)}
+.when{font-size:13px;color:var(--muted)}
+.when.late{color:#a3321f;font-weight:600}
+.names{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.2;word-break:break-word}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;word-break:break-word}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.acts .btn{justify-content:center}
+.st-new{background:var(--gold-grad);color:var(--black)}
+.st-done{background:var(--white);border-color:var(--line);color:var(--muted)}
+@media (max-width:640px){.item{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}}
+.empty{text-align:center;color:var(--muted);padding:40px;border:1.5px dashed var(--line);border-radius:16px;background:var(--white)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1><span>Buyurtmalar</span> · Admin</h1>
+    <div style="display:flex;gap:8px" id="head-acts" hidden>
+      <button type="button" class="btn btn-gold" id="refresh">Yangilash</button>
+      <button type="button" class="btn btn-line" id="logout">Chiqish</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="login" id="login" hidden>
+    <h2>Kirish</h2>
+    <p>Mijozlar yuborgan ma’lumotlar faqat parol bilan ko‘rinadi.</p>
+    <label for="key" style="font-weight:600;font-size:14px">Parol</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-dark" id="login-btn" style="justify-content:center">Kirish</button>
+    <div class="msg err" id="login-err" hidden></div>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="msg warn" id="local-warn" hidden>Sinov rejimi: <b>config.js</b> faylida TAKLIFNOMA_API manzili ko‘rsatilmagan. Hozir faqat shu brauzerdan yuborilgan sinov buyurtmalari ko‘rinadi. Mijozlar buyurtmalarini olish uchun README.md dagi yo‘riqnomani bajaring.</div>
+    <div class="stats">
+      <div class="stat"><b id="s-all">0</b><span>Jami buyurtmalar</span></div>
+      <div class="stat"><b id="s-new">0</b><span>Yangi (bog‘lanilmagan)</span></div>
+      <div class="stat alert"><b id="s-late">0</b><span>30 daqiqadan oshgan</span></div>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">Hammasi</button>
+        <button type="button" class="chip" data-f="Sunnat to‘yi" aria-pressed="false">Sunnat to‘yi</button>
+        <button type="button" class="chip" data-f="Nikoh to‘yi" aria-pressed="false">Nikoh to‘yi</button>
+        <button type="button" class="chip" data-f="Tadbir" aria-pressed="false">Tadbirlar</button>
+        <button type="button" class="chip" data-f="new" aria-pressed="false">Faqat yangilar</button>
+      </div>
+      <input type="search" id="q" placeholder="Ism yoki telefon bo‘yicha qidirish" aria-label="Qidirish">
+    </div>
+    <div class="msg err" id="panel-err" hidden></div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var API=(window.TAKLIFNOMA_API||"").trim();
+  var LOCAL_KEY="taklifnoma_buyurtmalar";
+  var key=""; try{key=sessionStorage.getItem("admin_key")||""}catch(e){}
+  var rows=[], filter="all";
+  var $=function(id){return document.getElementById(id)};
+
+  function call(data){
+    data.key=key;
+    return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(j){if(!j.ok) throw new Error(j.xato||"Xatolik"); return j});
+  }
+  function localRows(){
+    try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]").slice().reverse()}catch(e){return []}
+  }
+  function fmt(t){var d=new Date(t);function p(n){return(n<10?"0":"")+n}return p(d.getDate())+"."+p(d.getMonth()+1)+"."+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())}
+  function ago(t){
+    var m=Math.floor((Date.now()-t)/60000);
+    if(m<1) return "hozirgina";
+    if(m<60) return m+" daqiqa oldin";
+    var h=Math.floor(m/60); if(h<24) return h+" soat oldin";
+    return Math.floor(h/24)+" kun oldin";
+  }
+
+  function load(){
+    $("panel-err").hidden=true;
+    if(!API){rows=localRows(); showPanel(); render(); return Promise.resolve();}
+    $("refresh").disabled=true;
+    return call({action:"list"}).then(function(j){rows=j.buyurtmalar||[]; showPanel(); render();})
+      .catch(function(e){
+        if(/parol/i.test(e.message)){logout(); showLoginErr("Parol noto‘g‘ri.");}
+        else{$("panel-err").textContent="Ma’lumotlarni yuklab bo‘lmadi: "+e.message; $("panel-err").hidden=false;}
+        throw e;
+      })
+      .finally(function(){$("refresh").disabled=false});
+  }
+  function showPanel(){$("login").hidden=true;$("panel").hidden=false;$("head-acts").hidden=false;$("local-warn").hidden=!!API;$("logout").hidden=!API;}
+  function showLoginErr(t){$("login-err").textContent=t;$("login-err").hidden=false}
+  function logout(){key="";try{sessionStorage.removeItem("admin_key")}catch(e){} rows=[];$("list").textContent="";$("panel").hidden=true;$("head-acts").hidden=true;$("login").hidden=false;$("key").value="";$("key").focus();}
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+  function render(){
+    var q=$("q").value.trim().toLowerCase();
+    var now=Date.now(), nNew=0, nLate=0;
+    rows.forEach(function(r){if(r.holat!=="Bog‘lanildi"){nNew++; if(now-r.vaqt>30*60000) nLate++;}});
+    $("s-all").textContent=rows.length; $("s-new").textContent=nNew; $("s-late").textContent=nLate;
+
+    var list=$("list"); list.textContent="";
+    var shown=rows.filter(function(r){
+      if(filter==="new"&&r.holat==="Bog‘lanildi") return false;
+      if(filter!=="all"&&filter!=="new"&&r.bolim!==filter) return false;
+      if(q&&(r.ismlar+" "+r.telefon+" "+r.oila+" "+r.manzil).toLowerCase().indexOf(q)===-1) return false;
+      return true;
+    });
+    if(!shown.length){list.appendChild(el("div","empty",rows.length?"Mos buyurtma topilmadi.":"Hozircha buyurtmalar yo‘q."));return;}
+
+    shown.forEach(function(r){
+      var done=r.holat==="Bog‘lanildi", late=!done&&now-r.vaqt>30*60000;
+      var item=el("article","item"+(done?" done":"")+(late?" late":""));
+      var info=el("div");
+      var top=el("div","top");
+      top.appendChild(el("span","tag",r.bolim));
+      top.appendChild(el("span","tpl","“"+r.taklifnoma+"”"));
+      top.appendChild(el("span","when"+(late?" late":""),(r.vaqtMatn||fmt(r.vaqt))+" · "+ago(r.vaqt)+(late?" · 30 daqiqadan oshdi":"")));
+      info.appendChild(top);
+      info.appendChild(el("div","names",r.ismlar));
+      var dl=el("dl");
+      [["Kun va soat",r.kun+", "+r.soat],[r.bolim==="Tadbir"?"Tashkilotchi":"Oila",r.oila],["Manzil",r.manzil],["Telefon",r.telefon]].forEach(function(p){
+        dl.appendChild(el("dt",null,p[0])); dl.appendChild(el("dd",null,p[1]));
+      });
+      info.appendChild(dl);
+
+      var acts=el("div","acts");
+      var tel=el("a","btn btn-dark","Qo‘ng‘iroq qilish");
+      tel.href="tel:"+String(r.telefon).replace(/[^\d+]/g,"");
+      acts.appendChild(tel);
+      var st=el("button","btn "+(done?"st-done":"st-new"),done?"Bog‘lanildi ✓":"Bog‘lanildi deb belgilash");
+      st.type="button";
+      st.addEventListener("click",function(){setStatus(r,done?"Yangi":"Bog‘lanildi",st)});
+      acts.appendChild(st);
+
+      item.appendChild(info); item.appendChild(acts);
+      list.appendChild(item);
+    });
+  }
+
+  function setStatus(r,holat,btn){
+    btn.disabled=true;
+    if(!API){
+      try{
+        var all=JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]");
+        all.forEach(function(x){if(x.id===r.id) x.holat=holat});
+        localStorage.setItem(LOCAL_KEY,JSON.stringify(all));
+      }catch(e){}
+      r.holat=holat; render(); return;
+    }
+    call({action:"status",id:r.id,holat:holat}).then(function(){r.holat=holat;render();})
+      .catch(function(e){btn.disabled=false;$("panel-err").textContent="Holatni o‘zgartirib bo‘lmadi: "+e.message;$("panel-err").hidden=false;});
+  }
+
+  $("login").addEventListener("submit",function(e){
+    e.preventDefault();
+    key=$("key").value; $("login-err").hidden=true; $("login-btn").disabled=true;
+    load().then(function(){try{sessionStorage.setItem("admin_key",key)}catch(e){}})
+      .catch(function(){})
+      .finally(function(){$("login-btn").disabled=false});
+  });
+  $("refresh").addEventListener("click",function(){load().catch(function(){})});
+  $("logout").addEventListener("click",logout);
+  $("q").addEventListener("input",render);
+  [].forEach.call(document.querySelectorAll(".chip"),function(c){
+    c.addEventListener("click",function(){
+      filter=c.dataset.f;
+      [].forEach.call(document.querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed",String(x===c))});
+      render();
+    });
+  });
+  setInterval(function(){if(!$("panel").hidden) render()},60000);
+
+  if(!API||key) load().catch(function(){if($("panel").hidden) $("login").hidden=false;});
+  else{$("login").hidden=false;$("key").focus();}
+})();
+</script>
+</body>
+</html>
