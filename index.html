@@ -139,7 +139,9 @@ section{padding-block:84px}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(143,108,34,.6)}
 .card[hidden]{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.card-acts{display:flex;gap:8px}
+.card-acts .btn{padding:10px 16px}
 .card-foot>div{min-width:0}
 .card-foot small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
 .card-foot h3{font-size:23px;margin-top:2px}
@@ -343,7 +345,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       <div>
         <span class="eyebrow">Qog‘oz kerak emas</span>
         <h1>Bayramingizga <em class="gold-text">munosib</em> taklifnoma</h1>
-        <p class="lead">Sunnat to‘yi, nikoh to‘yi va har qanday tadbir uchun chiroyli onlayn taklifnoma: musiqa, rasm, xarita va mehmonlar javobi bilan. Havolani Telegram yoki WhatsApp orqali yuborasiz, tamom.</p>
+        <p class="lead">Sunnat to‘yi, nikoh to‘yi va tadbirlar uchun musiqali, xaritali onlayn taklifnoma. Bitta havola — barcha mehmonlarga.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#namunalar">Taklifnoma yaratish
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -399,7 +401,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         <span class="eyebrow">Taklifnomalar</span>
         <h2>O‘zingizga yoqqan dizaynni tanlang</h2>
         <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use href="#i-flower"/></svg></div>
-        <p>Taklifnoma ostidagi “Yaratish” tugmasini bosing, ma’lumotlaringizni yozing va yuboring. Biz 30 daqiqa ichida siz bilan bog‘lanamiz.</p>
+        <p>“Ko‘rish” — namunani ochadi, “Yaratish” — buyurtma beradi. 30 daqiqada bog‘lanamiz.</p>
       </div>
 
       <div class="cat-title">
@@ -415,12 +417,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Sunnat to‘yiga taklif</div>
             <div class="tpl-name">Muhammadali</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">14 · 09 · 2026</div>
+            <div class="tpl-date">16 · 05 · 2027</div>
             <div class="tpl-fam">Karimovlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Sunnat to‘yi</small><h3>Oltin toj</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-oltin-toj" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -430,12 +435,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Sunnat to‘yiga marhamat</div>
             <div class="tpl-name">Abdulloh <small>va</small> Umar</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">05 · 10 · 2026</div>
+            <div class="tpl-date">06 · 06 · 2027</div>
             <div class="tpl-fam">Rahimovlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Sunnat to‘yi</small><h3>Shahzodalar</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-shahzodalar" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -445,12 +453,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Sunnat to‘yi</div>
             <div class="tpl-name">Ibrohim</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">21 · 06 · 2026</div>
+            <div class="tpl-date">12 · 09 · 2027</div>
             <div class="tpl-fam">Yusupovlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Sunnat to‘yi</small><h3>Milliy naqsh</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-milliy-naqsh" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -466,7 +477,10 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
           </div></div>
           <div class="card-foot">
             <div><small>Nikoh to‘yi</small><h3>Oltin uzuklar</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/jasur-madina" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -476,12 +490,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Baxtli kunimizga</div>
             <div class="tpl-name">Sardor <small>va</small> Laylo</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">17 · 05 · 2026</div>
+            <div class="tpl-date">23 · 05 · 2027</div>
             <div class="tpl-fam">Toshmatovlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Nikoh to‘yi</small><h3>Oq atirgul</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-oq-atirgul" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -491,12 +508,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">To‘y oqshomi</div>
             <div class="tpl-name">Bekzod <small>va</small> Nilufar</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">08 · 08 · 2026</div>
+            <div class="tpl-date">08 · 08 · 2027</div>
             <div class="tpl-fam">Ergashevlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Nikoh to‘yi</small><h3>Oltin ark</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-oltin-ark" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -507,12 +527,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Yubiley</div>
             <div class="tpl-name">60 yosh</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">12 · 03 · 2026</div>
+            <div class="tpl-date">14 · 03 · 2027</div>
             <div class="tpl-fam">Nazarovlar oilasi</div>
           </div></div>
           <div class="card-foot">
             <div><small>Tadbir</small><h3>Oltin yubiley</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-oltin-yubiley" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -522,12 +545,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="tpl-kick">Tug‘ilgan kun</div>
             <div class="tpl-name">Soliha</div>
             <div class="tpl-rule"></div>
-            <div class="tpl-date">01 · 07 · 2026</div>
+            <div class="tpl-date">01 · 07 · 2027</div>
             <div class="tpl-fam">Bayramga marhamat</div>
           </div></div>
           <div class="card-foot">
             <div><small>Tadbir</small><h3>Tug‘ilgan kun</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-tugilgan-kun" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
 
@@ -542,7 +568,10 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
           </div></div>
           <div class="card-foot">
             <div><small>Tadbir</small><h3>Korporativ</h3></div>
-            <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            <div class="card-acts">
+              <a class="btn btn-line btn-sm" href="/t/namuna-korporativ" target="_blank" rel="noopener">Ko‘rish</a>
+              <button type="button" class="btn btn-gold btn-sm" data-create>Yaratish</button>
+            </div>
           </div>
         </article>
       </div>
@@ -556,9 +585,9 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         <h2>Uch oddiy qadam</h2>
       </div>
       <div class="steps">
-        <div class="step"><div class="n gold-text">1</div><h3>Taklifnomani tanlang</h3><p>Bo‘limni tanlab, o‘zingizga yoqqan dizayn ostidagi “Yaratish” tugmasini bosasiz.</p></div>
-        <div class="step"><div class="n gold-text">2</div><h3>Ma’lumotlarni yozing</h3><p>Ismlar, kun va soat, oila ismi, manzil va telefon raqamingizni kiritib yuborasiz.</p></div>
-        <div class="step"><div class="n gold-text">3</div><h3>30 daqiqada bog‘lanamiz</h3><p>Taklifnomangizni tayyorlab, mehmonlarga yuborish uchun havolani beramiz.</p></div>
+        <div class="step"><div class="n gold-text">1</div><h3>Taklifnomani tanlang</h3><p>Yoqqan dizayn ostidagi “Yaratish”ni bosasiz.</p></div>
+        <div class="step"><div class="n gold-text">2</div><h3>Ma’lumotlarni yozing</h3><p>Ismlar, sana, manzil va telefoningizni yozasiz.</p></div>
+        <div class="step"><div class="n gold-text">3</div><h3>30 daqiqada bog‘lanamiz</h3><p>Tayyor havolani mehmonlarga yuborasiz.</p></div>
       </div>
     </div>
   </section>
@@ -567,13 +596,13 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     <div class="wrap about">
       <div class="sec-head" style="margin-bottom:0">
         <span class="eyebrow">Biz haqimizda</span>
-        <h2>Bayramingizni zamonaviy tarzda e’lon qiling</h2>
-        <p>“Onlayn Taklifnoma” har bir oilaviy bayramingizni chiroyli va qulay tarzda e’lon qilishga yordam beradi. Biz <b>an’anaviy go‘zallikni zamonaviy texnologiya</b> bilan uyg‘unlashtiramiz.</p>
+        <h2>Bayramingizni zamonaviy e’lon qiling</h2>
+        <p><b>An’anaviy go‘zallik</b> va zamonaviy qulaylik — bitta havolada.</p>
       </div>
       <div class="guest-flow">
-        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mehmon taklifnomani telefonida ochadi</div>
-        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>To‘yxonaga yo‘lni xaritadan topadi</div>
-        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>Kelish-kelmasligini bir tugma bilan bildiradi</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mehmon telefonida ochadi</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Yo‘lni xaritadan topadi</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>Bir tugma bilan javob beradi</div>
       </div>
     </div>
   </section>
@@ -585,12 +614,12 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         <h2>Qog‘oz taklifnomadan qulayroq</h2>
       </div>
       <div class="why">
-        <div><h3>Tez</h3><p>Buyurtmangizdan so‘ng 30 daqiqa ichida bog‘lanamiz.</p></div>
-        <div><h3>Tejamkor</h3><p>Qog‘oz taklifnomadan bir necha barobar arzon.</p></div>
-        <div><h3>Qulay</h3><p>Yuzlab mehmonga bir havola orqali yuborasiz.</p></div>
-        <div><h3>Chiroyli</h3><p>Milliy va zamonaviy uslubdagi dizaynlar.</p></div>
-        <div><h3>Musiqa va xarita</h3><p>Mehmon to‘yxonaga adashmay yetib keladi.</p></div>
-        <div><h3>Tahrirlash mumkin</h3><p>Sana yoki manzil o‘zgarsa, qayta yubormasdan tuzatamiz.</p></div>
+        <div><h3>Tez</h3><p>30 daqiqada bog‘lanamiz.</p></div>
+        <div><h3>Tejamkor</h3><p>Qog‘ozdan ancha arzon.</p></div>
+        <div><h3>Qulay</h3><p>Bitta havola — barcha mehmonlarga.</p></div>
+        <div><h3>Chiroyli</h3><p>Milliy va zamonaviy dizaynlar.</p></div>
+        <div><h3>Musiqa va xarita</h3><p>Mehmon yo‘lni adashmaydi.</p></div>
+        <div><h3>Tahrirlash mumkin</h3><p>Sana o‘zgarsa, havola o‘sha qoladi.</p></div>
       </div>
     </div>
   </section>
@@ -635,7 +664,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       <div class="reviews-empty">
         <div>
           <h3>Birinchi mijozlarimizdan bo‘ling</h3>
-          <p>Xizmatimiz endi ish boshladi. Taklifnomangizdan mamnun bo‘lsangiz, fikringizni shu yerga qo‘shamiz.</p>
+          <p>Fikringizni shu yerga qo‘shamiz.</p>
         </div>
         <a class="btn btn-dark" href="#namunalar">Buyurtma berish</a>
       </div>
@@ -649,11 +678,11 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         <h2>Ko‘p beriladigan savollar</h2>
       </div>
       <div class="faq">
-        <details open><summary>Taklifnomani qanday buyurtma qilaman?</summary><p>Yuqoridagi bo‘limlardan birini tanlang, yoqqan taklifnoma ostidagi “Yaratish” tugmasini bosing va ma’lumotlaringizni yuboring. 30 daqiqa ichida siz bilan bog‘lanamiz.</p></details>
-        <details><summary>Taklifnomani qanday yuboraman?</summary><p>Tayyor bo‘lgach, sizga havola beriladi. Uni Telegram, WhatsApp yoki SMS orqali yuborasiz.</p></details>
-        <details><summary>Keyin o‘zgartirsa bo‘ladimi?</summary><p>Ha, ma’lumotlarni istalgan vaqtda tahrirlash mumkin. Havola o‘zgarmaydi.</p></details>
-        <details><summary>Yuborgan ma’lumotlarimni kim ko‘radi?</summary><p>Ma’lumotlaringiz faqat bizga yetib boradi va boshqa hech kimga ko‘rsatilmaydi.</p></details>
-        <details><summary>Telefonda yaxshi ko‘rinadimi?</summary><p>Ha, barcha taklifnomalar telefon uchun moslashtirilgan.</p></details>
+        <details open><summary>Taklifnomani qanday buyurtma qilaman?</summary><p>Dizayn ostidagi “Yaratish”ni bosing va ma’lumotlarni yuboring. 30 daqiqada bog‘lanamiz.</p></details>
+        <details><summary>Taklifnomani qanday yuboraman?</summary><p>Havolani Telegram, WhatsApp yoki SMS orqali yuborasiz.</p></details>
+        <details><summary>Keyin o‘zgartirsa bo‘ladimi?</summary><p>Ha, istalgan vaqtda. Havola o‘zgarmaydi.</p></details>
+        <details><summary>Yuborgan ma’lumotlarimni kim ko‘radi?</summary><p>Faqat biz. Boshqa hech kimga ko‘rsatilmaydi.</p></details>
+        <details><summary>Telefonda yaxshi ko‘rinadimi?</summary><p>Ha, hammasi telefon uchun moslashtirilgan.</p></details>
       </div>
     </div>
   </section>
@@ -663,7 +692,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       <div class="contact">
         <div>
           <h2>Savolingiz bormi?</h2>
-          <p>Biz bilan bog‘laning. Telegramga yozsangiz, tezroq javob beramiz.</p>
+          <p>Telegramga yozing — tez javob beramiz.</p>
           <div style="margin-top:24px"><a class="btn btn-gold" href="https://t.me/abbosmr" target="_blank" rel="noopener">Telegramga yozish</a></div>
         </div>
         <div class="clist">
@@ -846,7 +875,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     body.textContent="";
 
     var form=el("form",{novalidate:"",autocomplete:"on"});
-    form.appendChild(el("p",{cls:"o-intro",text:"Har bir qatorga o‘z ma’lumotlaringizni yozing. Barcha qatorlar to‘ldirilgach, “Yuborish” tugmasi ochiladi."}));
+    form.appendChild(el("p",{cls:"o-intro",text:"Qatorlarni to‘ldiring — “Yuborish” tugmasi ochiladi."}));
 
     var groups=[];
     cfg.fields.forEach(function(f,gi){
@@ -881,7 +910,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     var ptext=el("span",{text:"0/"+groups.length});
     form.appendChild(el("div",{cls:"progress"},[el("div",{cls:"track"},[fill]),ptext]));
 
-    var hint=el("p",{cls:"o-hint",text:"“Yuborish” tugmasi barcha qatorlar to‘ldirilgach ochiladi."});
+    var hint=el("p",{cls:"o-hint",text:"Barcha qatorlar to‘lgach, “Yuborish” ochiladi."});
     var send=el("button",{type:"submit",cls:"btn btn-gold send"});
     send.innerHTML='Yuborish <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
     var err=el("div",{cls:"o-err",role:"alert"});
@@ -970,7 +999,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       seal,
       el("h3",{text:"Ma’lumotlaringiz qabul qilindi"}),
       el("p",{cls:"big",text:"30 daqiqa ichida siz bilan bog‘lanamiz"}),
-      el("p",{text:"Ko‘rsatilgan telefon raqamiga qo‘ng‘iroq qilamiz yoki Telegram orqali yozamiz."}),
+      el("p",{text:"Qo‘ng‘iroq qilamiz yoki Telegramga yozamiz."}),
       sum, close
     ]));
     close.focus();

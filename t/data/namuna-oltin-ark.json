@@ -1,0 +1,36 @@
+{
+  "tur": "nikoh",
+  "dizayn": "oltin-ark",
+  "kuyov": "Bekzod",
+  "kelin": "Nilufar",
+  "sana": "2027-08-08T18:00",
+  "oila": "Ergashevlar oilasi",
+  "matn": "Hurmatli mehmon! Farzandlarimiz Bekzod va Nilufarning nikoh to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz.",
+  "manzil": {
+    "nomi": "“Farg‘ona” to‘yxonasi",
+    "manzil": "Farg‘ona shahri, Al-Farg‘oniy ko‘chasi",
+    "xarita": ""
+  },
+  "dastur": [
+    {
+      "vaqt": "18:00",
+      "nomi": "Mehmonlarni kutib olish"
+    },
+    {
+      "vaqt": "18:30",
+      "nomi": "Kelin-kuyovning kirib kelishi"
+    },
+    {
+      "vaqt": "19:00",
+      "nomi": "Bayram dasturxoni va tabriklar"
+    },
+    {
+      "vaqt": "22:00",
+      "nomi": "Kechaning yakuni"
+    }
+  ],
+  "javob_muddati": "2027-08-01",
+  "musiqa": "",
+  "rasm": "",
+  "telefon": ""
+}

@@ -1,0 +1,38 @@
+{
+  "tur": "sunnat",
+  "dizayn": "shahzodalar",
+  "bolalar": [
+    "Abdulloh",
+    "Umar"
+  ],
+  "sana": "2027-06-06T17:00",
+  "oila": "Rahimovlar oilasi",
+  "matn": "Hurmatli mehmon! O‘g‘illarimiz Abdulloh va Umarning sunnat to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz.",
+  "manzil": {
+    "nomi": "“Samarqand” restorani",
+    "manzil": "Samarqand shahri, Registon ko‘chasi",
+    "xarita": ""
+  },
+  "dastur": [
+    {
+      "vaqt": "17:00",
+      "nomi": "Mehmonlarni kutib olish"
+    },
+    {
+      "vaqt": "17:30",
+      "nomi": "Bolalarning kirib kelishi"
+    },
+    {
+      "vaqt": "18:00",
+      "nomi": "Bayram dasturxoni va tabriklar"
+    },
+    {
+      "vaqt": "21:00",
+      "nomi": "Kechaning yakuni"
+    }
+  ],
+  "javob_muddati": "2027-06-01",
+  "musiqa": "",
+  "rasm": "",
+  "telefon": ""
+}

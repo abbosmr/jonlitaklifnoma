@@ -1,0 +1,37 @@
+{
+  "tur": "sunnat",
+  "dizayn": "oltin-toj",
+  "bolalar": [
+    "Muhammadali"
+  ],
+  "sana": "2027-05-16T17:00",
+  "oila": "Karimovlar oilasi",
+  "matn": "Hurmatli mehmon! O‘g‘limiz Muhammadalining sunnat to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz.",
+  "manzil": {
+    "nomi": "“Oltin saroy” to‘yxonasi",
+    "manzil": "Toshkent shahri, Yunusobod tumani",
+    "xarita": ""
+  },
+  "dastur": [
+    {
+      "vaqt": "17:00",
+      "nomi": "Mehmonlarni kutib olish"
+    },
+    {
+      "vaqt": "17:30",
+      "nomi": "Bolalarning kirib kelishi"
+    },
+    {
+      "vaqt": "18:00",
+      "nomi": "Bayram dasturxoni va tabriklar"
+    },
+    {
+      "vaqt": "21:00",
+      "nomi": "Kechaning yakuni"
+    }
+  ],
+  "javob_muddati": "2027-05-10",
+  "musiqa": "",
+  "rasm": "",
+  "telefon": ""
+}

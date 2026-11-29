@@ -59,35 +59,50 @@ section{padding:64px 24px;text-align:center;position:relative}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 
+/* ---------- Dizayn mavzulari: muqova va bosh qism ranglari ---------- */
+body{--h-bg:radial-gradient(520px 380px at 50% 28%,rgba(198,160,82,.22),transparent 70%),var(--black);--h-fg:var(--white);--h-name:var(--gold-light);--h-kick:var(--gold);--h-muted:rgba(255,255,255,.65);--h-frame:rgba(198,160,82,.5);--h-frame2:rgba(198,160,82,.22)}
+body.v-ivory{--h-bg:var(--white);--h-fg:var(--ink);--h-name:var(--black);--h-kick:var(--gold-deep);--h-muted:var(--muted);--h-frame:var(--gold);--h-frame2:rgba(198,160,82,.4)}
+body.v-gold{--h-bg:var(--gold-grad);--h-frame:rgba(255,255,255,.6);--h-frame2:rgba(255,255,255,.3)}
+body.v-lattice{--h-bg:linear-gradient(45deg,rgba(198,160,82,.16) 25%,transparent 25%,transparent 75%,rgba(198,160,82,.16) 75%) 0 0/28px 28px,linear-gradient(45deg,rgba(198,160,82,.16) 25%,transparent 25%,transparent 75%,rgba(198,160,82,.16) 75%) 14px 14px/28px 28px,var(--black);--h-frame:transparent;--h-frame2:transparent}
+body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h-kick:var(--gold-deep)}
+/* Panelli dizaynlar: matn oq/qora panel ichida turadi */
+.v-gold .scroll{color:var(--black)}.v-gold .scroll i{background:linear-gradient(var(--black),transparent)}
+.v-gold .panel,.v-lattice .panel,.v-arch .panel{padding:58px 24px 44px;width:min(360px,100%)}
+.v-gold .panel{background:var(--white);border-radius:999px 999px 24px 24px;box-shadow:0 0 0 8px rgba(255,255,255,.35);--h-fg:var(--ink);--h-name:var(--black);--h-kick:var(--gold-deep);--h-muted:var(--muted)}
+.v-lattice .panel{background:var(--black);border:1px solid var(--gold);border-radius:18px;outline:1px solid rgba(198,160,82,.35);outline-offset:-8px}
+.v-arch .panel{background:var(--black);border:2px solid var(--gold);border-radius:999px 999px 0 0;--h-kick:var(--gold)}
+
 /* ---------- Muqova (konvert) ---------- */
-.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:
-  radial-gradient(600px 400px at 50% 20%,rgba(198,160,82,.22),transparent 70%),var(--black);color:var(--white);text-align:center;transition:opacity .8s ease,visibility .8s}
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--h-bg);color:var(--h-fg);text-align:center;transition:opacity .8s ease,visibility .8s}
 .cover.gone{opacity:0;visibility:hidden}
-.cover-in{width:min(380px,100%);padding:44px 26px 38px;border:1px solid rgba(198,160,82,.6);outline:1px solid rgba(198,160,82,.3);outline-offset:-9px;border-radius:6px;display:grid;gap:14px;justify-items:center;animation:fadeUp 1s ease both}
+.cover-in{width:min(380px,100%);padding:44px 26px 38px;border:1px solid var(--h-frame);outline:1px solid var(--h-frame2);outline-offset:-9px;border-radius:6px;display:grid;gap:14px;justify-items:center;animation:fadeUp 1s ease both;color:var(--h-fg)}
+.v-gold .cover-in,.v-lattice .cover-in,.v-arch .cover-in{outline-offset:-8px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.cover .kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-.cover .to{font-family:var(--display);font-style:italic;font-size:21px;color:rgba(255,255,255,.82)}
-.cover .names{font-family:var(--script);font-size:52px;line-height:1.05;color:var(--gold-light)}
-.cover .names span{display:block;font-family:var(--display);font-style:italic;font-size:22px;color:var(--white);margin:2px 0}
+.cover .kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--h-kick)}
+.cover .to{font-family:var(--display);font-style:italic;font-size:21px;color:var(--h-muted)}
+.cover .names{font-family:var(--script);font-size:52px;line-height:1.05;color:var(--h-name)}
+.cover .names span{display:block;font-family:var(--display);font-style:italic;font-size:22px;color:var(--h-fg);margin:2px 0}
+.sub{font-family:var(--display);font-style:italic;font-size:20px;color:var(--h-fg);opacity:.9}
 .seal{margin-top:10px;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;background:var(--gold-grad);color:var(--black);display:grid;place-items:center;font-family:var(--script);font-size:27px;letter-spacing:-.02em;padding:0 0 4px 4px;box-shadow:0 0 0 6px rgba(198,160,82,.18),0 14px 30px -10px rgba(198,160,82,.7);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(198,160,82,.18),0 14px 30px -10px rgba(198,160,82,.7)}50%{box-shadow:0 0 0 14px rgba(198,160,82,.06),0 14px 30px -10px rgba(198,160,82,.7)}}
-.cover .hint{font-size:13px;color:rgba(255,255,255,.6)}
+.cover .hint{font-size:13px;color:var(--h-muted)}
+.seal svg{width:42px;height:42px}
 
 /* ---------- Bosh qism ---------- */
-.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:48px 24px 72px;background:
-  radial-gradient(500px 360px at 50% 30%,rgba(198,160,82,.2),transparent 70%),var(--black);color:var(--white);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(198,160,82,.45);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:23px;border:1px solid rgba(198,160,82,.2);pointer-events:none}
-.hero-in{display:grid;gap:14px;justify-items:center;position:relative}
-.hero .orn{width:64px;height:64px;color:var(--gold)}
-.hero .kick{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.hero .names{font-weight:400;font-family:var(--script);font-size:clamp(60px,18vw,82px);line-height:1;color:var(--gold-light);margin-top:6px}
-.hero .names span{display:block;font-family:var(--display);font-style:italic;font-size:26px;color:var(--white);margin:6px 0}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:48px 24px 84px;background:var(--h-bg);color:var(--h-fg);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:16px;border:1px solid var(--h-frame);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:23px;border:1px solid var(--h-frame2);pointer-events:none}
+.hero-in{display:grid;gap:14px;justify-items:center;position:relative;color:var(--h-fg)}
+.hero .orn{width:64px;height:64px;color:var(--h-kick)}
+.hero .kick{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--h-kick)}
+.hero .names{font-weight:400;font-family:var(--script);font-size:clamp(56px,17vw,80px);line-height:1;color:var(--h-name);margin-top:6px}
+.hero .names span{display:block;font-family:var(--display);font-style:italic;font-size:26px;color:var(--h-fg);margin:6px 0}
+.panel .names{font-size:clamp(50px,15vw,64px)}
 .photo{width:180px;height:220px;border-radius:999px 999px 14px 14px;object-fit:cover;border:2px solid var(--gold);margin:6px 0}
 .hero .date{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:.06em;margin-top:8px}
-.hero .date small{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
-.scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:grid;justify-items:center;gap:6px;text-decoration:none}
-.scroll i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s ease-in-out infinite}
+.hero .date small{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--h-muted);margin-top:4px}
+.scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);color:var(--h-kick);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:grid;justify-items:center;gap:6px;text-decoration:none}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--h-kick),transparent);animation:drop 1.8s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- Taklif matni ---------- */
@@ -182,14 +197,19 @@ section{padding:64px 24px;text-align:center;position:relative}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-rings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="28" r="11"/><path d="M14 14l4-6 4 6M26 14l4-6 4 6" stroke-linejoin="round"/></g></symbol>
   <symbol id="i-flower" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-3-12 0-14 3 2 3 8 0 14zM24 28c3 6 3 12 0 14-3-2-3-8 0-14zM20 24c-6 3-12 3-14 0 2-3 8-3 14 0zM28 24c6-3 12-3 14 0-2 3-8 3-14 0z"/></g></symbol>
+  <symbol id="i-crown" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 34l-3-18 11 9 8-14 8 14 11-9-3 18z"/><path d="M8 39h32"/><circle cx="24" cy="10" r="2"/><circle cx="5" cy="15" r="1.6"/><circle cx="43" cy="15" r="1.6"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M24 6l4.5 13.5L42 24l-13.5 4.5L24 42l-4.5-13.5L6 24l13.5-4.5z"/><path d="M38 8l1.2 3.6L43 13l-3.8 1.2L38 18l-1.2-3.8L33 13l3.8-1.4z"/></g></symbol>
+  <symbol id="i-glass" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h10l-1 10a4 4 0 01-8 0zM19 20v18M14 38h10"/><path d="M28 9h10l-1 10a4 4 0 01-8 0zM33 23v15M28 38h10"/><path d="M6 10l3 1M8 4l2 3M42 4l-2 3"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M30 8a16 16 0 1010 26A13 13 0 0130 8z"/><path d="M34 14l1.2 3 3 1.2-3 1.2L34 22.4l-1.2-3-3-1.2 3-1.2z"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
 </svg>
 
 <div class="cover" id="cover" hidden>
-  <div class="cover-in">
+  <div class="cover-in panel">
     <div class="kick" id="c-kick">Nikoh to‘yiga taklif</div>
     <div class="to">Hurmatli mehmon,</div>
     <div class="names" id="c-names"></div>
+    <div class="sub" id="c-sub" hidden></div>
     <button type="button" class="seal" id="open" aria-label="Taklifnomani ochish"></button>
     <div class="hint">Taklifnomani ochish uchun muhrni bosing</div>
   </div>
@@ -197,11 +217,12 @@ section{padding:64px 24px;text-align:center;position:relative}
 
 <div class="page" id="page" hidden>
   <section class="hero" id="top">
-    <div class="hero-in">
-      <svg class="orn" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-rings"/></svg>
+    <div class="hero-in panel">
+      <svg class="orn" viewBox="0 0 48 48" aria-hidden="true"><use id="h-orn" href="#i-rings"/></svg>
       <div class="kick" id="h-kick">Nikoh to‘yiga taklif</div>
       <img class="photo" id="h-photo" alt="" hidden>
       <h1 class="names" id="h-names"></h1>
+      <div class="sub" id="h-sub" hidden></div>
       <div class="date" id="h-date"></div>
     </div>
     <a class="scroll" href="#taklif" aria-label="Pastga">Batafsil<i></i></a>
@@ -218,7 +239,7 @@ section{padding:64px 24px;text-align:center;position:relative}
 
   <section class="cream" id="sana">
     <div class="reveal">
-      <span class="eyebrow">To‘y sanasi</span>
+      <span class="eyebrow" id="d-eyebrow">To‘y sanasi</span>
       <h2 class="title" id="d-weekday"></h2>
       <div class="cal" aria-hidden="true">
         <div class="cal-head" id="cal-head"></div>
@@ -231,7 +252,7 @@ section{padding:64px 24px;text-align:center;position:relative}
         <div><b id="cd-m">0</b><small>daqiqa</small></div>
         <div><b id="cd-s">0</b><small>soniya</small></div>
       </div>
-      <p class="count-done" id="count-done" hidden>To‘y bo‘lib o‘tdi. Tashrifingiz uchun rahmat!</p>
+      <p class="count-done" id="count-done" hidden></p>
       <div class="btns"><a class="btn btn-line" id="cal-add" target="_blank" rel="noopener">Taqvimga qo‘shish</a></div>
     </div>
   </section>
@@ -268,7 +289,7 @@ section{padding:64px 24px;text-align:center;position:relative}
 
   <section class="dark end">
     <div class="reveal">
-      <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use href="#i-rings"/></svg></div>
+      <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use id="e-orn" href="#i-rings"/></svg></div>
       <p style="font-family:var(--display);font-size:21px;font-style:italic;color:rgba(255,255,255,.8)">Sizni intiqlik bilan kutamiz!</p>
       <div class="names" id="e-names"></div>
       <p class="made">Taklifnoma <a href="/" target="_blank" rel="noopener">Onlayn Taklifnoma</a> orqali yaratildi</p>
@@ -328,27 +349,55 @@ section{padding:64px 24px;text-align:center;position:relative}
     return {y:y,mo:mo,d:d,h:h,mi:mi,ts:Date.UTC(y,mo,d,h-TZ,mi),wd:new Date(Date.UTC(y,mo,d)).getUTCDay()};
   }
 
+  /* Dizaynlar: [ko'rinish turi, belgi] — bosh sahifadagi kartochkalar bilan bir xil */
+  var DESIGNS={
+    "oltin-toj":["noir","i-crown"], "shahzodalar":["ivory","i-moon"], "milliy-naqsh":["lattice","i-star"],
+    "oltin-uzuklar":["noir","i-rings"], "oq-atirgul":["ivory","i-flower"], "oltin-ark":["gold","i-rings"],
+    "oltin-yubiley":["arch","i-star"], "tugilgan-kun":["ivory","i-flower"], "korporativ":["noir","i-glass"]
+  };
+  var TURLAR={
+    nikoh:{kick:"Nikoh to‘yiga taklif",dizayn:"oltin-uzuklar",sana:"To‘y sanasi",otdi:"To‘y bo‘lib o‘tdi. Tashrifingiz uchun rahmat!",tilak:"Yoshlarga tilaklaringiz…",matn:"Sizni nikoh to‘yimizga lutfan taklif etamiz."},
+    sunnat:{kick:"Sunnat to‘yiga taklif",dizayn:"oltin-toj",sana:"To‘y sanasi",otdi:"To‘y bo‘lib o‘tdi. Tashrifingiz uchun rahmat!",tilak:"Bolalarga tilaklaringiz…",matn:"Sizni sunnat to‘yimizga lutfan taklif etamiz."},
+    tadbir:{kick:"Bayramga taklif",dizayn:"oltin-yubiley",sana:"Tadbir sanasi",otdi:"Tadbir bo‘lib o‘tdi. Tashrifingiz uchun rahmat!",tilak:"Tilaklaringiz…",matn:"Sizni bayramimizga lutfan taklif etamiz."}
+  };
+
   function render(D){
-    var nikoh=D.tur!=="sunnat"&&D.tur!=="tadbir";
-    var a=D.kuyov||"", b=D.kelin||"";
+    var tur=TURLAR[D.tur]?D.tur:"nikoh", T=TURLAR[tur];
+    var list=tur==="nikoh"?[D.kuyov,D.kelin]:tur==="sunnat"?[].concat(D.bolalar||[]):[D.nomi];
+    list=list.map(function(x){return String(x||"").trim()}).filter(Boolean);
     var dt=parseDate(D.sana);
-    if(!dt||!a){showMissing();return;}
+    if(!dt||!list.length){showMissing();return;}
 
-    document.title=a+" va "+b+" — to‘yga taklif";
-    var mono=(a.charAt(0)+(b?"&"+b.charAt(0):"")).toUpperCase();
+    var dz=DESIGNS[D.dizayn]||DESIGNS[T.dizayn];
+    document.body.classList.add("v-"+dz[0]);
+    $("h-orn").setAttribute("href","#"+dz[1]); $("e-orn").setAttribute("href","#"+dz[1]);
 
-    /* Ismlar */
+    // "Abdulloh, Umar va Ali" — oxirgisidan oldin "va"
+    var a=list.slice(0,-1).join(", "), b=list[list.length-1];
+    if(!a){a=b;b="";}
+    var joined=b?(a+" va "+b):a;
+    document.title=joined+" — "+(D.sarlavha||T.kick);
+
     function names(el){
       el.textContent="";
       el.appendChild(document.createTextNode(a));
       if(b){var s=document.createElement("span");s.textContent="va";el.appendChild(s);el.appendChild(document.createTextNode(b));}
     }
     names($("c-names")); names($("h-names"));
-    $("e-names").textContent=b?(a+" & "+b):a;
-    $("open").textContent=mono;
-    if(!nikoh){$("c-kick").textContent=$("h-kick").textContent="To‘yga taklif";}
+    $("e-names").textContent=tur==="nikoh"&&b?(a+" & "+b):joined;
+    $("c-kick").textContent=$("h-kick").textContent=D.sarlavha||T.kick;
+    if(D.izoh){$("c-sub").textContent=$("h-sub").textContent=D.izoh;$("c-sub").hidden=$("h-sub").hidden=false;}
 
-    if(D.rasm){var img=$("h-photo");img.src=D.rasm;img.alt=a+(b?" va "+b:"");img.hidden=false;}
+    // Muhr: ismlarning bosh harflari, tadbirda esa dizayn belgisi
+    var seal=$("open");
+    if(tur==="tadbir") seal.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#'+dz[1]+'"/></svg>';
+    else seal.textContent=list.slice(0,2).map(function(x){return x.charAt(0).toUpperCase()}).join("&");
+
+    $("d-eyebrow").textContent=T.sana;
+    $("count-done").textContent=T.otdi;
+    window.__tilak=T.tilak;
+
+    if(D.rasm){var img=$("h-photo");img.src=D.rasm;img.alt=joined;img.hidden=false;}
 
     var dateLong=dt.d+"-"+OYLAR[dt.mo]+", "+dt.y;
     $("h-date").textContent="";
@@ -356,7 +405,7 @@ section{padding:64px 24px;text-align:center;position:relative}
     var sm=document.createElement("small");sm.textContent=KUNLAR[dt.wd]+", soat "+pad(dt.h)+":"+pad(dt.mi);$("h-date").appendChild(sm);
 
     /* Matn */
-    $("t-body").textContent=D.matn||"Sizni to‘yimizga lutfan taklif etamiz.";
+    $("t-body").textContent=D.matn||T.matn;
     $("t-family").textContent=D.oila||"";
 
     /* Taqvim */
@@ -394,7 +443,7 @@ section{padding:64px 24px;text-align:center;position:relative}
 
     /* Taqvimga qo'shish (Google Calendar) */
     function gstamp(ts){var x=new Date(ts);return x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+"T"+pad(x.getUTCHours())+pad(x.getUTCMinutes())+"00Z"}
-    $("cal-add").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(a+(b?" va "+b:"")+" to‘yi")+"&dates="+gstamp(dt.ts)+"/"+gstamp(dt.ts+4*3600000)+"&location="+q+"&details="+encodeURIComponent(location.href);
+    $("cal-add").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(tur==="tadbir"?joined:(joined+" to‘yi"))+"&dates="+gstamp(dt.ts)+"/"+gstamp(dt.ts+4*3600000)+"&location="+q+"&details="+encodeURIComponent(location.href);
 
     /* Dastur */
     if(D.dastur&&D.dastur.length){
@@ -411,7 +460,11 @@ section{padding:64px 24px;text-align:center;position:relative}
     if(dl) $("r-lead").textContent="Iltimos, "+dl.d+"-"+OYLAR[dl.mo]+"gacha kelish-kelmasligingizni bildiring.";
 
     buildRsvp(D);
-    setupMusic(D.musiqa);
+    // Musiqa: bo'sh bo'lsa — turga mos kuy; "nikoh"/"sunnat"/"tadbir" — kutubxonadagi kuy; aks holda fayl manzili
+    var STANDART={nikoh:"toylar-muborak",sunnat:"sunnat",tadbir:"tadbir"}; // har bir tur uchun standart kuy
+    var mus=String(D.musiqa||STANDART[tur]).trim();
+    if(/^[a-z0-9-]+$/.test(mus)) mus="media/"+mus+".mp3";
+    setupMusic(mus);
 
     $("cover").hidden=false;
     $("page").hidden=false;
@@ -449,11 +502,12 @@ section{padding:64px 24px;text-align:center;position:relative}
         '<button type="button" data-v="Kelmaydi" aria-pressed="false">Afsuski, kela olmayman</button></div></div>'+
       '<div class="f" id="r-count" hidden><span class="lbl" id="r-cnt-l">Necha kishi bo‘lasiz?</span><div class="stepper" role="group" aria-labelledby="r-cnt-l">'+
         '<button type="button" data-d="-1" aria-label="Kamaytirish">−</button><output id="r-n">1</output><button type="button" data-d="1" aria-label="Ko‘paytirish">+</button></div></div>'+
-      '<div class="f"><label for="r-wish">Tabrik yoki istak <span style="font-weight:400;color:var(--muted)">(ixtiyoriy)</span></label><textarea id="r-wish" name="tabrik" maxlength="500" placeholder="Yoshlarga tilaklaringiz…"></textarea></div>'+
+      '<div class="f"><label for="r-wish">Tabrik yoki istak <span style="font-weight:400;color:var(--muted)">(ixtiyoriy)</span></label><textarea id="r-wish" name="tabrik" maxlength="500" ></textarea></div>'+
       '<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>'+
       '<button type="submit" class="btn btn-dark" style="width:100%">Javobni yuborish</button>'+
       '<div class="err" role="alert"></div>';
     card.appendChild(form);
+    form.querySelector("#r-wish").placeholder=window.__tilak||"Tilaklaringiz…";
 
     var ans="", n=1, nameI=form.querySelector("#r-name"), err=form.querySelector(".err"), send=form.querySelector("[type=submit]");
     [].forEach.call(form.querySelectorAll(".choice button"),function(b){
@@ -516,8 +570,14 @@ section{padding:64px 24px;text-align:center;position:relative}
   function setupMusic(src){
     var btn=$("music");
     if(src){
-      var au=new Audio(src);au.loop=true;au.preload="auto";
-      music.play=function(){au.play().then(function(){set(true)},function(){set(false)})};
+      var au=new Audio(src);au.loop=true;au.preload="auto";au.volume=0.8;
+      var box2=null;
+      au.addEventListener("error",function(){   // fayl topilmasa — brauzerdagi kuyga o'tamiz
+        box2=box2||musicBox(); if(!box2) return;
+        music.play=function(){box2.start();set(true)}; music.pause=function(){box2.stop();set(false)};
+        if(music.on) box2.start();
+      });
+      music.play=function(){var pr=au.play(); set(true); if(pr&&pr.catch) pr.catch(function(){if(!box2) set(false)})};
       music.pause=function(){au.pause();set(false)};
     }else{
       var box=musicBox();
