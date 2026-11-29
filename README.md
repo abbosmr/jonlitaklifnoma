@@ -59,8 +59,6 @@ saqlanadi, sizga yetib kelmaydi.
 4. Chapdagi ⚙️ **Project Settings → Script properties** bo‘limida xususiyat qo‘shing:
    - `ADMIN_KEY` — admin sahifasi paroli (uzun va murakkab bo‘lsin).
    - (ixtiyoriy) `NOTIFY_EMAIL` — har bir yangi buyurtma haqida xat boradigan email.
-   - (ixtiyoriy) `TG_TOKEN` va `TG_CHAT_ID` — yangi buyurtma Telegramga ham kelishi uchun
-     (@BotFather orqali bot yarating, botga bir xabar yozing, chat ID ni oling).
 5. **Deploy → New deployment** → turi **Web app**:
    - *Execute as*: **Me**
    - *Who has access*: **Anyone**
@@ -85,7 +83,24 @@ yashirilgan. Unda:
 
 - barcha buyurtmalar (eng yangisi tepada), bo‘lim bo‘yicha saralash va qidiruv;
 - 30 daqiqadan oshib ketgan, hali bog‘lanilmagan buyurtmalar qizil rangda ko‘rinadi;
-- “Qo‘ng‘iroq qilish” va “Bog‘lanildi deb belgilash” tugmalari.
+- “Qo‘ng‘iroq qilish” va “Bog‘lanildi deb belgilash” tugmalari;
+- har bir buyurtma uchun **“Taklifnomani tayyorlash”** (pastga qarang).
+
+## Taklifnomani avtomatik yaratish (admin sahifasidan)
+
+Mijoz saytda buyurtma bersa, uning ma’lumotlari va tanlagan dizayni Google Jadvalga saqlanadi.
+Taklifnoma yaratish uchun GitHub’ga kirish shart emas:
+
+1. `admin.html` → buyurtma ostidagi **“Taklifnomani tayyorlash”**.
+2. Ma’lumotlar o‘zi to‘ladi: ismlar, sana, soat, kirish vaqti, manzil, mijoz bergan lokatsiya,
+   taklif matni. Kerak bo‘lsa tuzating, **dizayn** va **musiqani** tanlang.
+3. **“Oldindan ko‘rish”** — taklifnoma qanday ko‘rinishini yangi oynada ochadi.
+4. **“Tasdiqlash va havola yaratish”** — havola darhol ishlaydi, masalan `saytingiz/t/sardor-laylo`.
+5. **“WhatsApp’da yuborish”** (mijoz raqamiga) yoki **“Telegram’da yuborish”** — bir bosishda jo‘natasiz.
+
+Keyin ham **“Tahrirlash”** (havola o‘zgarmaydi) yoki **“Havolani o‘chirish”** mumkin.
+Tasdiqlanmagan taklifnoma mehmonlarga ochilmaydi — to‘lovdan keyin tasdiqlash qulay.
+Taklifnomalar jadvalning “Buyurtmalar” varag‘ida (M–O ustunlar) saqlanadi.
 
 ## Yangi taklifnoma qo‘shish
 
@@ -93,7 +108,9 @@ yashirilgan. Unda:
 matnini o‘zgartiring. `data-cat` qiymati: `sunnat`, `nikoh` yoki `tadbir`.
 Dizayn turi: `v-noir`, `v-ivory`, `v-gold`, `v-lattice`, `v-arch`.
 
-## Mijoz uchun taklifnoma yaratish
+## Taklifnomani fayl orqali yaratish (qo‘lda)
+
+Odatda admin sahifasi yetarli. Bu usul saytdagi namunalar uchun ishlatiladi.
 
 Har bir dizaynning tayyor namunasi bor. Mijoz tanlagan dizayn namunasini asos qilib oling:
 
