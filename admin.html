@@ -67,6 +67,17 @@ dd{margin:0;word-break:break-word}
 .st-new{background:var(--gold-grad);color:var(--black)}
 .st-done{background:var(--white);border-color:var(--line);color:var(--muted)}
 @media (max-width:640px){.item{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}}
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 16px;border:none;background:none;font:600 15px var(--body);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.rsvp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.rsvp-tools select{max-width:320px}
+.guest{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.guest b{font-size:16px;word-break:break-word}
+.guest .meta{font-size:12.5px;color:var(--muted)}
+.guest .ans{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--black);color:var(--gold-light);white-space:nowrap}
+.guest .ans.no{background:var(--cream);color:var(--muted);border:1px solid var(--line)}
+.guest .wish{grid-column:1/-1;font-style:italic;color:var(--ink);font-size:14px;word-break:break-word}
 .empty{text-align:center;color:var(--muted);padding:40px;border:1.5px dashed var(--line);border-radius:16px;background:var(--white)}
 </style>
 </head>
@@ -90,6 +101,26 @@ dd{margin:0;word-break:break-word}
     <button type="submit" class="btn btn-dark" id="login-btn" style="justify-content:center">Kirish</button>
     <div class="msg err" id="login-err" hidden></div>
   </form>
+
+  <div class="tabs" id="tabs" role="tablist" hidden>
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="panel">Buyurtmalar</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="rsvp-panel">Mehmonlar javoblari</button>
+  </div>
+
+  <div id="rsvp-panel" hidden>
+    <div class="msg warn" id="rsvp-local" hidden>Mehmonlar javoblari faqat Google Jadval ulanganda ko‘rinadi.</div>
+    <div class="rsvp-tools">
+      <select id="rsvp-sel" aria-label="Taklifnomani tanlang"></select>
+      <button type="button" class="btn btn-dark" id="rsvp-refresh">Yangilash</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="r-yes">0</b><span>Keladigan mehmonlar (kishi)</span></div>
+      <div class="stat"><b id="r-ans">0</b><span>“Kelaman” javoblari</span></div>
+      <div class="stat"><b id="r-no">0</b><span>Kela olmaydiganlar</span></div>
+    </div>
+    <div class="msg err" id="rsvp-err" hidden></div>
+    <div class="list" id="rsvp-list"></div>
+  </div>
 
   <div id="panel" hidden>
     <div class="msg warn" id="local-warn" hidden>Sinov rejimi: <b>config.js</b> faylida TAKLIFNOMA_API manzili ko‘rsatilmagan. Hozir faqat shu brauzerdan yuborilgan sinov buyurtmalari ko‘rinadi. Mijozlar buyurtmalarini olish uchun README.md dagi yo‘riqnomani bajaring.</div>
@@ -153,9 +184,9 @@ dd{margin:0;word-break:break-word}
       })
       .finally(function(){$("refresh").disabled=false});
   }
-  function showPanel(){$("login").hidden=true;$("panel").hidden=false;$("head-acts").hidden=false;$("local-warn").hidden=!!API;$("logout").hidden=!API;}
+  function showPanel(){$("login").hidden=true;$("tabs").hidden=false;showTab(activeTab);$("head-acts").hidden=false;$("local-warn").hidden=!!API;$("logout").hidden=!API;}
   function showLoginErr(t){$("login-err").textContent=t;$("login-err").hidden=false}
-  function logout(){key="";try{sessionStorage.removeItem("admin_key")}catch(e){} rows=[];$("list").textContent="";$("panel").hidden=true;$("head-acts").hidden=true;$("login").hidden=false;$("key").value="";$("key").focus();}
+  function logout(){key="";try{sessionStorage.removeItem("admin_key")}catch(e){} rows=[];answers=null;$("list").textContent="";$("panel").hidden=true;$("rsvp-panel").hidden=true;$("tabs").hidden=true;$("head-acts").hidden=true;$("login").hidden=false;$("key").value="";$("key").focus();}
 
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
@@ -236,6 +267,49 @@ dd{margin:0;word-break:break-word}
     });
   });
   setInterval(function(){if(!$("panel").hidden) render()},60000);
+
+  /* ---------- Mehmonlar javoblari ---------- */
+  var activeTab="panel", answers=null;
+  function showTab(id){
+    activeTab=id;
+    $("panel").hidden=id!=="panel"; $("rsvp-panel").hidden=id!=="rsvp-panel";
+    [].forEach.call(document.querySelectorAll(".tab"),function(t){t.setAttribute("aria-selected",String(t.dataset.tab===id))});
+    if(id==="rsvp-panel"&&!answers) loadRsvp();
+  }
+  [].forEach.call(document.querySelectorAll(".tab"),function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
+  function loadRsvp(){
+    $("rsvp-err").hidden=true;
+    if(!API){$("rsvp-local").hidden=false;answers=[];renderRsvp();return;}
+    $("rsvp-refresh").disabled=true;
+    call({action:"rsvpList"}).then(function(j){answers=j.javoblar||[];renderRsvp();})
+      .catch(function(e){$("rsvp-err").textContent="Javoblarni yuklab bo‘lmadi: "+e.message+". Apps Script kodini yangilaganingizni tekshiring (README.md).";$("rsvp-err").hidden=false;})
+      .finally(function(){$("rsvp-refresh").disabled=false});
+  }
+  function renderRsvp(){
+    var sel=$("rsvp-sel"), cur=sel.value;
+    var slugs=[]; answers.forEach(function(a){if(slugs.indexOf(a.taklifnoma)===-1) slugs.push(a.taklifnoma)});
+    sel.textContent="";
+    var all=document.createElement("option");all.value="";all.textContent="Barcha taklifnomalar";sel.appendChild(all);
+    slugs.forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;sel.appendChild(o)});
+    if(slugs.indexOf(cur)!==-1) sel.value=cur;
+    var shown=answers.filter(function(a){return !sel.value||a.taklifnoma===sel.value});
+    var yes=0,ans=0,no=0;
+    shown.forEach(function(a){if(a.javob==="Keladi"){yes+=a.soni;ans++}else no++});
+    $("r-yes").textContent=yes;$("r-ans").textContent=ans;$("r-no").textContent=no;
+    var list=$("rsvp-list");list.textContent="";
+    if(!shown.length){list.appendChild(el("div","empty","Hozircha javoblar yo‘q."));return;}
+    shown.forEach(function(a){
+      var g=el("div","guest");
+      var left=el("div");left.appendChild(el("b",null,a.ism));
+      left.appendChild(el("div","meta",a.taklifnoma+" · "+(a.vaqtMatn||fmt(a.vaqt))));
+      g.appendChild(left);
+      g.appendChild(el("span","ans"+(a.javob==="Keladi"?"":" no"),a.javob==="Keladi"?("Keladi · "+a.soni+" kishi"):"Kela olmaydi"));
+      if(a.tabrik) g.appendChild(el("div","wish","“"+a.tabrik+"”"));
+      list.appendChild(g);
+    });
+  }
+  $("rsvp-sel").addEventListener("change",renderRsvp);
+  $("rsvp-refresh").addEventListener("click",loadRsvp);
 
   if(!API||key) load().catch(function(){if($("panel").hidden) $("login").hidden=false;});
   else{$("login").hidden=false;$("key").focus();}

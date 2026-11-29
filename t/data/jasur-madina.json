@@ -1,0 +1,23 @@
+{
+  "tur": "nikoh",
+  "kuyov": "Jasur",
+  "kelin": "Madina",
+  "sana": "2026-12-20T18:00",
+  "oila": "Aliyevlar oilasi",
+  "matn": "Hurmatli mehmon! Farzandlarimiz Jasur va Madinaning nikoh to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz. Quvonchli kunimizda biz bilan birga bo‘lishingizdan mamnun bo‘lamiz.",
+  "manzil": {
+    "nomi": "“Navro‘z” to‘yxonasi",
+    "manzil": "Toshkent shahri, Chilonzor tumani, Bunyodkor ko‘chasi",
+    "xarita": ""
+  },
+  "dastur": [
+    { "vaqt": "18:00", "nomi": "Mehmonlarni kutib olish" },
+    { "vaqt": "18:30", "nomi": "Kelin-kuyovning kirib kelishi" },
+    { "vaqt": "19:00", "nomi": "Bayram dasturxoni va tabriklar" },
+    { "vaqt": "22:00", "nomi": "Kechaning yakuni" }
+  ],
+  "javob_muddati": "2026-12-15",
+  "musiqa": "",
+  "rasm": "",
+  "telefon": "+998 93 890 80 70"
+}
