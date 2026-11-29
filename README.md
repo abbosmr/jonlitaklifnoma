@@ -12,6 +12,35 @@ Sayt fayllari:
 | `t/data/*.json` | Har bir mijozning taklifnoma ma’lumotlari |
 | `_redirects` | Netlify uchun: `/t/jasur-madina` ko‘rinishidagi chiroyli havolalar |
 
+## Buyurtmalar Telegram'ga keladi
+
+“Yaratish” oynasida “Yuborish” bosilganda buyurtma `netlify/functions/buyurtma.mjs` funksiyasi
+orqali Telegram'ingizga yuboriladi (joylashuv qo‘shilgan bo‘lsa — xaritadagi nuqta ham).
+Bot tokeni va chat ID **kodda yo‘q**, ular faqat Netlify sozlamalarida saqlanadi.
+
+### Sozlash (bir marta)
+
+1. Telegram'da **@BotFather** ga yozing → `/newbot` → bot nomini kiriting.
+   BotFather bergan **tokenni** nusxalang (ko‘rinishi: `123456789:AA...`). Uni hech kimga bermang.
+2. O‘zingiz yaratgan botni oching va **Start** ni bosing (aks holda bot sizga yozolmaydi).
+3. **Chat ID** ni bilish uchun Telegram'da **@userinfobot** ga yozing — u sizning ID raqamingizni beradi.
+   Buyurtmalar guruhga kelsin desangiz: botni guruhga qo‘shing, guruh ID si `-100...` bilan boshlanadi.
+4. **app.netlify.com** → saytingiz → **Site configuration → Environment variables → Add a variable**:
+   - `TELEGRAM_BOT_TOKEN` = 1-qadamdagi token
+   - `TELEGRAM_CHAT_ID` = 3-qadamdagi ID
+5. **Deploys → Trigger deploy → Deploy site** — o‘zgaruvchilar shundan keyin kuchga kiradi.
+6. Saytdan sinov buyurtma yuboring — Telegram'ga xabar kelishi kerak.
+
+### Spamdan himoya
+
+- Bo‘sh yoki juda uzun maydonlar qabul qilinmaydi (saytda ham, serverda ham tekshiriladi).
+- Botlar uchun yashirin maydon va “4 soniyadan tez to‘ldirilgan forma” tekshiruvi.
+- Boshqa saytlardan yuborilgan so‘rovlar rad etiladi.
+- Bitta qurilmadan 10 daqiqada 5 tadan ortiq buyurtma qabul qilinmaydi.
+
+Xato bo‘lsa (masalan, internet yo‘q), mijozga telefon raqamingiz ko‘rsatiladi.
+Buyurtmaning nusxasi Google Jadvalga ham yoziladi (quyida), shuning uchun `admin.html` ham ishlashda davom etadi.
+
 ## Buyurtmalar qayerga tushadi?
 
 Mijoz “Yuborish” tugmasini bosganda ma’lumotlar **sizning shaxsiy Google Jadvalingizga**
@@ -123,12 +152,11 @@ Mehmonlar javoblari ishlashi uchun Google’dagi kod ham yangilangan bo‘lishi 
 ## Musiqa
 
 `t/media/` papkasidagi kuylar. “Oq tong”, “Shodiyona” va “Tantana” shu loyiha uchun noldan
-yaratilgan original kuylar. “To‘ylar muborak” esa sayt egasi tomonidan qo‘shilgan xonanda qo‘shig‘i —
-undan foydalanish huquqi uchun sayt egasi javobgar:
+yaratilgan original kuylar. “To‘ylar muborak” (Yig‘itali Abduqulov) ijrochi ruxsati bilan ishlatiladi:
 
 | Fayl | Nomi | Uslubi | Qaysi taklifnomada |
 |---|---|---|---|
-| `toylar-muborak.mp3` | To‘ylar muborak (Yig‘itali Abduqulov), 12-soniyadan | Xonanda ijrosi | Nikoh to‘yi (standart) |
+| `toylar-muborak.mp3` | To‘ylar muborak (Yig‘itali Abduqulov), 12-soniyadan | Xonanda ijrosi, ijrochi ruxsati bilan | Nikoh to‘yi (standart) |
 | `nikoh.mp3` | Oq tong | Sekin, romantik pianino | Nikoh to‘yi uchun muqobil: `"musiqa": "nikoh"` |
 | `sunnat.mp3` | Shodiyona | Quvnoq qo‘ng‘iroqchalar va doira | Sunnat to‘yi |
 | `tadbir.mp3` | Tantana | Tantanali, ulug‘vor | Tadbirlar |

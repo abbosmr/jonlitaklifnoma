@@ -282,6 +282,18 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 .f input:focus{outline:none;border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(198,160,82,.2)}
 .f input::placeholder{color:#9a9180}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f input[readonly]{background:var(--white);color:var(--muted);cursor:default}
+.f .opt{font-weight:400;color:var(--muted)}
+.loc-menu{display:flex;flex-wrap:wrap;gap:8px}
+.loc-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.loc-btn:hover{border-color:var(--gold)}
+.loc-btn svg{color:var(--gold-deep);flex:none}
+.loc-status{font-size:13.5px;color:var(--gold-deep);font-weight:600;min-height:0}
+.loc-status:empty{display:none}
+.loc-clear{background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-weight:500}
+.loc-hint{font-size:12.5px;color:var(--muted)}
+.f.bad input[type=url]{border-color:#c0432b}
+.err-code{display:block;margin-top:6px;font-size:12px;opacity:.75;word-break:break-word}
 .progress{display:flex;align-items:center;gap:12px;margin:6px 0 16px;font-size:13px;color:var(--muted)}
 .progress .track{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .progress .fill{height:100%;width:0;background:var(--gold-grad);border-radius:inherit;transition:width .3s ease}
@@ -807,30 +819,38 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
   applyFilter(CATS[initial]?initial:"all",!!CATS[initial]&&initial!=="all");
 
   /* ---------- Buyurtma oynasi ---------- */
-  var PHONE={label:"Telefon raqam",inputs:[{name:"telefon",type:"tel",ph:"+998 90 123 45 67",ac:"tel"}]};
+  var PHONE={label:"Bog‘lanish uchun telefon raqam",inputs:[{name:"telefon",type:"tel",ph:"+998 90 123 45 67",ac:"tel"}]};
+  var HAFTA_KUNI={label:"Hafta kuni",inputs:[{name:"hafta",auto:"hafta",ph:"Sana tanlanganda o‘zi chiqadi",aria:"Hafta kuni"}]};
+  var LOKATSIYA={label:"Lokatsiya",special:"lokatsiya",optional:true};
   var FORMS={
     sunnat:{fields:[
       {label:"Bolalar ismi",inputs:[{name:"ismlar",ph:"Masalan: Muhammadali va Abdulloh"}]},
-      {label:"To‘y kuni va soati",inputs:[{name:"kun",type:"date",aria:"To‘y kuni"},{name:"soat",type:"time",aria:"To‘y soati"}]},
+      {label:"To‘y sanasi va soati",inputs:[{name:"kun",type:"date",aria:"To‘y sanasi"},{name:"soat",type:"time",aria:"To‘y soati"}]},
+      HAFTA_KUNI,
       {label:"Oila ismi",inputs:[{name:"oila",ph:"Masalan: Karimovlar oilasi"}]},
-      {label:"Manzil",inputs:[{name:"manzil",ph:"To‘yxona nomi, shahar",ac:"street-address"}]},
-      PHONE
+      {label:"To‘y manzili",inputs:[{name:"manzil",ph:"To‘yxona nomi, shahar",ac:"street-address",max:200}]},
+      LOKATSIYA, PHONE
     ]},
     nikoh:{fields:[
-      {label:"Kelin va kuyov ismi",inputs:[{name:"kuyov",ph:"Kuyov ismi",aria:"Kuyov ismi"},{name:"kelin",ph:"Kelin ismi",aria:"Kelin ismi"}]},
-      {label:"To‘y kuni va soati",inputs:[{name:"kun",type:"date",aria:"To‘y kuni"},{name:"soat",type:"time",aria:"To‘y soati"}]},
+      {label:"Kuyov va kelin ismi",inputs:[{name:"kuyov",ph:"Kuyov ismi",aria:"Kuyov ismi"},{name:"kelin",ph:"Kelin ismi",aria:"Kelin ismi"}]},
+      {label:"To‘y sanasi va soati",inputs:[{name:"kun",type:"date",aria:"To‘y sanasi"},{name:"soat",type:"time",aria:"To‘y soati"}]},
+      HAFTA_KUNI,
+      {label:"Kelin-kuyov kirish vaqti",inputs:[{name:"kirish",type:"time",aria:"Kelin-kuyov kirish vaqti"}]},
       {label:"Oila ismi",inputs:[{name:"oila",ph:"Masalan: Aliyevlar oilasi"}]},
-      {label:"Manzil",inputs:[{name:"manzil",ph:"To‘yxona nomi, shahar",ac:"street-address"}]},
-      PHONE
+      {label:"To‘y manzili",inputs:[{name:"manzil",ph:"To‘yxona nomi, shahar",ac:"street-address",max:200}]},
+      LOKATSIYA, PHONE
     ]},
     tadbir:{fields:[
       {label:"Tadbir nomi",inputs:[{name:"ismlar",ph:"Masalan: 60 yillik yubiley"}]},
-      {label:"Tadbir kuni va soati",inputs:[{name:"kun",type:"date",aria:"Tadbir kuni"},{name:"soat",type:"time",aria:"Tadbir soati"}]},
+      {label:"Tadbir sanasi va soati",inputs:[{name:"kun",type:"date",aria:"Tadbir sanasi"},{name:"soat",type:"time",aria:"Tadbir soati"}]},
+      HAFTA_KUNI,
       {label:"Tashkilotchi (oila yoki tashkilot nomi)",inputs:[{name:"oila",ph:"Masalan: Nazarovlar oilasi"}]},
-      {label:"Manzil",inputs:[{name:"manzil",ph:"Restoran nomi, shahar",ac:"street-address"}]},
-      PHONE
+      {label:"Tadbir manzili",inputs:[{name:"manzil",ph:"Restoran nomi, shahar",ac:"street-address",max:200}]},
+      LOKATSIYA, PHONE
     ]}
   };
+  var HAFTA=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"];
+  var ORDER_URL="/.netlify/functions/buyurtma";
 
   var dlg=document.getElementById("order"), body=document.getElementById("o-body");
   var current=null, sending=false;
@@ -846,6 +866,10 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     return e;
   }
   function todayISO(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function weekday(iso){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); if(!m) return "";
+    return HAFTA[new Date(+m[1],+m[2]-1,+m[3]).getDay()];
+  }
 
   function formatPhone(v){
     var d=v.replace(/\D/g,"");
@@ -861,15 +885,49 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
   }
   function valid(input){
     var v=input.value.trim();
+    if(v.length>(+input.maxLength>0?+input.maxLength:500)) return false;
     if(input.type==="tel") return v.replace(/\D/g,"").length===12;
-    if(input.type==="date") return /^\d{4}-\d{2}-\d{2}$/.test(v);
+    if(input.type==="date") return /^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=todayISO();
     if(input.type==="time") return /^\d{2}:\d{2}/.test(v);
+    if(input.dataset.auto==="hafta") return HAFTA.indexOf(v)!==-1;
     return v.length>=2;
+  }
+  var ICON_PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  var ICON_LINK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
+
+  // Lokatsiya menyusi: joriy joylashuv yoki xarita havolasi (ixtiyoriy)
+  function buildLocation(gi,f){
+    var lat=el("input",{type:"hidden",name:"lat"}), lon=el("input",{type:"hidden",name:"lon"});
+    var url=el("input",{id:"f-"+gi+"-url",name:"xarita",type:"url",inputmode:"url",maxlength:"300",placeholder:"https://yandex.uz/maps/… yoki https://maps.google.com/…","aria-label":"Xarita havolasi"});
+    url.hidden=true;
+    var status=el("p",{cls:"loc-status","aria-live":"polite"});
+    var bGeo=el("button",{type:"button",cls:"loc-btn"}); bGeo.innerHTML=ICON_PIN+"<span>Joylashuvimni yuborish</span>";
+    var bUrl=el("button",{type:"button",cls:"loc-btn"}); bUrl.innerHTML=ICON_LINK+"<span>Xarita havolasini qo‘yish</span>";
+    if(!navigator.geolocation) bGeo.hidden=true;
+    function setStatus(text,clear){
+      status.textContent=text;
+      if(clear){var x=el("button",{type:"button",cls:"loc-clear",text:"O‘chirish"});x.addEventListener("click",function(){lat.value=lon.value="";setStatus("");url.dispatchEvent(new Event("input",{bubbles:true}))});status.appendChild(document.createTextNode(" "));status.appendChild(x);}
+    }
+    bGeo.addEventListener("click",function(){
+      setStatus("Joylashuv aniqlanmoqda…");
+      navigator.geolocation.getCurrentPosition(function(p){
+        lat.value=p.coords.latitude.toFixed(6); lon.value=p.coords.longitude.toFixed(6);
+        setStatus("Joylashuv qo‘shildi: "+(+lat.value).toFixed(5)+", "+(+lon.value).toFixed(5)+".",true);
+        url.dispatchEvent(new Event("input",{bubbles:true}));
+      },function(e){
+        setStatus(e&&e.code===1?"Joylashuvga ruxsat berilmadi. Xarita havolasini qo‘yishingiz mumkin.":"Joylashuvni aniqlab bo‘lmadi. Xarita havolasini qo‘yib ko‘ring.");
+      },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+    });
+    bUrl.addEventListener("click",function(){url.hidden=false;url.focus();});
+    var head=el("span",{cls:"lbl",id:"lbl-"+gi},[document.createTextNode(f.label+" "),el("small",{cls:"opt",text:"(ixtiyoriy)"})]);
+    var hint=el("p",{cls:"loc-hint",text:"To‘yxonada bo‘lsangiz — “Joylashuvimni yuborish”, aks holda xaritadan havola nusxalab qo‘ying."});
+    var wrap=el("div",{cls:"f loc",role:"group","aria-labelledby":"lbl-"+gi},[head,el("div",{cls:"loc-menu"},[bGeo,bUrl]),url,status,hint,lat,lon]);
+    return {wrap:wrap,inputs:[url],optional:true,check:function(){var v=url.value.trim();return !v||(/^https:\/\/\S+$/i.test(v)&&v.length<=300)}};
   }
 
   function openOrder(card){
     var cat=card.dataset.cat, cfg=FORMS[cat];
-    current={cat:cat,tpl:card.querySelector("h3").textContent};
+    current={cat:cat,tpl:card.querySelector("h3").textContent,opened:Date.now()};
     document.getElementById("o-cat").textContent=CATS[cat].short+" · “"+current.tpl+"” taklifnomasi";
     document.getElementById("o-title").textContent="Ma’lumotlaringizni yozing";
     body.textContent="";
@@ -879,6 +937,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 
     var groups=[];
     cfg.fields.forEach(function(f,gi){
+      if(f.special==="lokatsiya"){var g=buildLocation(gi,f);form.appendChild(g.wrap);groups.push(g);return;}
       var inputs=f.inputs.map(function(spec,ii){
         var id="f-"+gi+"-"+ii;
         var inp=el("input",{id:id,name:spec.name,type:spec.type||"text",required:""});
@@ -886,8 +945,9 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         if(spec.aria) inp.setAttribute("aria-label",spec.aria);
         if(spec.ac) inp.setAttribute("autocomplete",spec.ac);
         if(spec.type==="date") inp.min=todayISO();
-        if(spec.type==="tel"){inp.inputMode="tel";inp.addEventListener("focus",function(){if(!inp.value) inp.value="+998 "});inp.addEventListener("input",function(){inp.value=formatPhone(inp.value)});}
-        if(!spec.type||spec.type==="text") inp.maxLength=120;
+        if(spec.type==="tel"){inp.inputMode="tel";inp.maxLength=20;inp.addEventListener("focus",function(){if(!inp.value) inp.value="+998 "});inp.addEventListener("input",function(){inp.value=formatPhone(inp.value)});}
+        if(spec.auto){inp.readOnly=true;inp.tabIndex=-1;inp.dataset.auto=spec.auto;inp.removeAttribute("required");}
+        if(!spec.type||spec.type==="text") inp.maxLength=spec.max||120;
         return inp;
       });
       var ok=el("span",{cls:"ok","aria-hidden":"true"});
@@ -902,30 +962,38 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       groups.push({wrap:wrap,inputs:inputs});
     });
 
+    // Sana tanlanganda hafta kuni o'zi to'ladi
+    var dateI=form.querySelector("[name=kun]"), weekI=form.querySelector("[name=hafta]");
+    function syncWeek(){if(weekI) weekI.value=weekday(dateI.value);}
+    dateI.addEventListener("input",syncWeek); dateI.addEventListener("change",syncWeek);
+
     // botlar uchun yashirin maydon
     var hp=el("div",{cls:"hp","aria-hidden":"true"},[el("input",{name:"website",tabindex:"-1",autocomplete:"off"})]);
     form.appendChild(hp);
 
+    var required=groups.filter(function(g){return !g.optional});
     var fill=el("div",{cls:"fill"});
-    var ptext=el("span",{text:"0/"+groups.length});
+    var ptext=el("span",{text:"0/"+required.length});
     form.appendChild(el("div",{cls:"progress"},[el("div",{cls:"track"},[fill]),ptext]));
 
     var hint=el("p",{cls:"o-hint",text:"Barcha qatorlar to‘lgach, “Yuborish” ochiladi."});
     var send=el("button",{type:"submit",cls:"btn btn-gold send"});
-    send.innerHTML='Yuborish <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+    var SEND_HTML='Yuborish <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+    send.innerHTML=SEND_HTML;
     var err=el("div",{cls:"o-err",role:"alert"});
     form.appendChild(hint); form.appendChild(send); form.appendChild(err);
 
     function update(){
-      var done=0;
+      var done=0, optOk=true;
       groups.forEach(function(g){
+        if(g.optional){var ok1=g.check();g.wrap.classList.toggle("bad",!ok1);if(!ok1) optOk=false;return;}
         var ok=g.inputs.every(valid);
         g.wrap.classList.toggle("done",ok);
         if(ok) done++;
       });
-      fill.style.width=(done/groups.length*100)+"%";
-      ptext.textContent=done+"/"+groups.length;
-      var all=done===groups.length;
+      fill.style.width=(done/required.length*100)+"%";
+      ptext.textContent=done+"/"+required.length;
+      var all=done===required.length&&optOk;
       send.classList.toggle("show",all);
       hint.hidden=all;
       return all;
@@ -935,31 +1003,44 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 
     form.addEventListener("submit",function(e){
       e.preventDefault();
-      if(sending||!update()) return;
+      if(sending) return;
+      if(!update()){
+        err.textContent="Iltimos, barcha qatorlarni to‘g‘ri to‘ldiring."; err.classList.add("show");
+        var bad=form.querySelector(".f:not(.done):not(.loc), .f.bad"); if(bad) bad.scrollIntoView({block:"center",behavior:"smooth"});
+        return;
+      }
+      try{ submitForm(); }catch(ex){ console.error(ex); sending=false; send.disabled=false; send.innerHTML=SEND_HTML; showError(err); }
+    });
+    function submitForm(){
       var v={};
       [].forEach.call(form.elements,function(x){if(x.name) v[x.name]=x.value.trim()});
-      var kunParts=v.kun.split("-");
+      var k=v.kun.split("-");
       var data={
-        action:"create",
         bolim:CATS[current.cat].short,
         taklifnoma:current.tpl,
-        ismlar:current.cat==="nikoh"?("Kuyov: "+v.kuyov+" · Kelin: "+v.kelin):v.ismlar,
-        kun:kunParts[2]+"."+kunParts[1]+"."+kunParts[0],
+        kuyov:v.kuyov||"", kelin:v.kelin||"", ismlar:v.ismlar||"",
+        kun:k[2]+"."+k[1]+"."+k[0],
+        hafta:v.hafta,
         soat:v.soat.slice(0,5),
+        kirish:(v.kirish||"").slice(0,5),
         oila:v.oila,
         manzil:v.manzil,
+        xarita:v.xarita||"", lat:v.lat||"", lon:v.lon||"",
         telefon:v.telefon,
-        website:v.website||""
+        website:v.website||"",
+        t:Date.now()-current.opened
       };
       sending=true; send.disabled=true; send.textContent="Yuborilmoqda…"; err.classList.remove("show");
       submitOrder(data).then(function(){
-        sending=false; showThanks(data);
-      },function(){
-        sending=false; send.disabled=false; send.textContent="Qayta yuborish";
-        err.innerHTML='Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring yoki <a href="https://t.me/abbosmr" target="_blank" rel="noopener">Telegram orqali yozing</a>.';
-        err.classList.add("show");
+        sending=false;
+        form.reset();                       // forma (savat) tozalanadi
+        showThanks(data);
+      },function(e){
+        console.error(e);
+        sending=false; send.disabled=false; send.innerHTML=SEND_HTML;
+        showError(err,e&&e.userMessage,e&&(e.code||(e.name==="AbortError"?"vaqt tugadi":"tarmoq")));
       });
-    });
+    }
 
     body.appendChild(form);
     dlg.showModal();
@@ -967,23 +1048,39 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     setTimeout(function(){groups[0].inputs[0].focus()},60);
   }
 
+  function showError(box,detail,code){
+    var tel=(document.getElementById("phone")||{}).textContent||"+998 93 890 80 70";
+    box.textContent="";
+    box.appendChild(document.createTextNode((detail?detail+". ":"Buyurtmani yuborib bo‘lmadi. ")+"Iltimos, qayta urinib ko‘ring yoki telefon orqali bog‘laning: "));
+    var a=el("a",{href:"tel:"+tel.replace(/[^\d+]/g,""),text:tel}); box.appendChild(a);
+    if(code) box.appendChild(el("small",{cls:"err-code",text:" (xato kodi: "+code+")"}));
+    box.classList.add("show");
+    box.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+
+  // Asosiy yo'l: Netlify funksiyasi orqali Telegram'ga. Qo'shimcha: Google Jadvalga nusxa (admin sahifasi uchun).
   function submitOrder(data){
+    if(current&&!current.saved){current.saved=true;backupToSheet(data);}   // jadvalga faqat bir marta
+    // 20 soniyada javob kelmasa — xato deb hisoblaymiz (so'rov osilib qolmasin)
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl) ctrl.abort()},20000);
+    return fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+      .finally(function(){clearTimeout(timer)})
+      .then(function(r){
+        return r.json().catch(function(){return {}}).then(function(j){
+          if(!r.ok||!j.ok){var e=new Error(j.xato||("HTTP "+r.status)); e.code=r.status+(j.sabab?" · "+j.sabab:""); if(r.status===400||r.status===429) e.userMessage=j.xato; throw e;}
+        });
+      });
+  }
+  function backupToSheet(d){
     var api=(window.TAKLIFNOMA_API||"").trim();
-    if(!api){
-      // Sinov rejimi: server sozlanmagan, faqat shu brauzerda saqlanadi
-      try{
-        var list=JSON.parse(localStorage.getItem("taklifnoma_buyurtmalar")||"[]");
-        var copy=JSON.parse(JSON.stringify(data)); delete copy.action; delete copy.website;
-        copy.id=Math.random().toString(36).slice(2,10); copy.vaqt=Date.now(); copy.holat="Yangi";
-        list.push(copy);
-        localStorage.setItem("taklifnoma_buyurtmalar",JSON.stringify(list));
-      }catch(e){}
-      console.warn("TAKLIFNOMA_API sozlanmagan: buyurtma faqat shu brauzerda saqlandi (README.md ga qarang).");
-      return new Promise(function(r){setTimeout(r,500)});
-    }
-    return fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
-      .then(function(r){return r.json()})
-      .then(function(j){if(!j||!j.ok) throw new Error(j&&j.xato||"xato")});
+    if(!api||d.website) return;
+    var loc=[d.xarita,d.lat&&d.lon?"https://maps.google.com/?q="+d.lat+","+d.lon:""].filter(Boolean).join(" · ");
+    var row={action:"create",bolim:d.bolim,taklifnoma:d.taklifnoma,
+      ismlar:d.bolim==="Nikoh to‘yi"?("Kuyov: "+d.kuyov+" · Kelin: "+d.kelin):d.ismlar,
+      kun:d.kun+", "+d.hafta, soat:d.soat+(d.kirish?" (kirish "+d.kirish+")":""),
+      oila:d.oila, manzil:d.manzil+(loc?" · "+loc:""), telefon:d.telefon};
+    try{fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(function(){});}catch(e){}
   }
 
   function showThanks(d){
@@ -991,17 +1088,19 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     body.textContent="";
     var seal=el("div",{cls:"seal","aria-hidden":"true"});
     seal.innerHTML='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    var rows=[["Taklifnoma",d.taklifnoma],[current.cat==="tadbir"?"Tadbir":"Ismlar",d.ismlar],["Kun va soat",d.kun+", "+d.soat],["Telefon",d.telefon]];
+    var names=d.bolim==="Nikoh to‘yi"?(d.kuyov+" va "+d.kelin):d.ismlar;
+    var rows=[["Taklifnoma",d.taklifnoma],[d.bolim==="Tadbir"?"Tadbir":"Ismlar",names],["Sana",d.kun+", "+d.hafta+", soat "+d.soat],["Telefon",d.telefon]];
     var sum=el("div",{cls:"summary"},rows.map(function(r){return el("div",null,[el("span",{text:r[0]+":"}),el("b",{text:r[1]})])}));
     var close=el("button",{type:"button",cls:"btn btn-dark",text:"Yopish"});
     close.addEventListener("click",function(){dlg.close()});
     body.appendChild(el("div",{cls:"thanks",role:"status"},[
       seal,
-      el("h3",{text:"Ma’lumotlaringiz qabul qilindi"}),
+      el("h3",{text:"Rahmat! Buyurtmangiz qabul qilindi"}),
       el("p",{cls:"big",text:"30 daqiqa ichida siz bilan bog‘lanamiz"}),
       el("p",{text:"Qo‘ng‘iroq qilamiz yoki Telegramga yozamiz."}),
       sum, close
     ]));
+    current=null;
     close.focus();
   }
 
