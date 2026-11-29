@@ -460,7 +460,10 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
     if(dl) $("r-lead").textContent="Iltimos, "+dl.d+"-"+OYLAR[dl.mo]+"gacha kelish-kelmasligingizni bildiring.";
 
     buildRsvp(D);
-    setupMusic(D.musiqa);
+    // Musiqa: bo'sh bo'lsa — turga mos kuy; "nikoh"/"sunnat"/"tadbir" — kutubxonadagi kuy; aks holda fayl manzili
+    var mus=String(D.musiqa||tur).trim();
+    if(/^[a-z0-9-]+$/.test(mus)) mus="media/"+mus+".mp3";
+    setupMusic(mus);
 
     $("cover").hidden=false;
     $("page").hidden=false;
@@ -566,8 +569,14 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
   function setupMusic(src){
     var btn=$("music");
     if(src){
-      var au=new Audio(src);au.loop=true;au.preload="auto";
-      music.play=function(){au.play().then(function(){set(true)},function(){set(false)})};
+      var au=new Audio(src);au.loop=true;au.preload="auto";au.volume=0.8;
+      var box2=null;
+      au.addEventListener("error",function(){   // fayl topilmasa — brauzerdagi kuyga o'tamiz
+        box2=box2||musicBox(); if(!box2) return;
+        music.play=function(){box2.start();set(true)}; music.pause=function(){box2.stop();set(false)};
+        if(music.on) box2.start();
+      });
+      music.play=function(){var pr=au.play(); set(true); if(pr&&pr.catch) pr.catch(function(){if(!box2) set(false)})};
       music.pause=function(){au.pause();set(false)};
     }else{
       var box=musicBox();

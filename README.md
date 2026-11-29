@@ -102,7 +102,7 @@ Har bir dizaynning tayyor namunasi bor. Mijoz tanlagan dizayn namunasini asos qi
    | `dastur` | (ixtiyoriy) Kecha dasturi; kerak bo‘lmasa `[]` qoldiring |
    | `javob_muddati` | (ixtiyoriy) Mehmonlar qaysi kungacha javob bersin: `"2026-12-15"` |
    | `rasm` | (ixtiyoriy) Rasm manzili; bo‘sh bo‘lsa rasm ko‘rinmaydi |
-   | `musiqa` | (ixtiyoriy) .mp3 manzili; bo‘sh bo‘lsa muloyim kuy avtomatik chalinadi |
+   | `musiqa` | (ixtiyoriy) Bo‘sh bo‘lsa — turga mos kuy. `"nikoh"`, `"sunnat"` yoki `"tadbir"` — istalgan kuyni tanlash. Yoki o‘z .mp3 faylingiz manzili |
 
 3. Faylni GitHub’ga yuklang. Bir-ikki daqiqada mijozning havolasi tayyor:
    `https://saytingiz/t/sardor-laylo`. Shu havolani mijozga yuborasiz.
@@ -119,3 +119,18 @@ Mehmonlar javoblari ishlashi uchun Google’dagi kod ham yangilangan bo‘lishi 
 2. **Начать развертывание → Управление развертываниями** → ✏️ (tahrirlash) →
    **Версия: Новая версия** → **Начать развертывание**.
    Shunda manzil o‘zgarmaydi va `config.js` ga tegish shart emas.
+
+## Musiqa
+
+`t/media/` papkasida uchta original kuy bor. Ular shu loyiha uchun noldan yaratilgan,
+hech kimning asaridan olinmagan, shuning uchun bemalol ishlatish mumkin:
+
+| Fayl | Nomi | Uslubi | Qaysi taklifnomada |
+|---|---|---|---|
+| `nikoh.mp3` | Oq tong | Sekin, romantik pianino | Nikoh to‘yi |
+| `sunnat.mp3` | Shodiyona | Quvnoq qo‘ng‘iroqchalar va doira | Sunnat to‘yi |
+| `tadbir.mp3` | Tantana | Tantanali, ulug‘vor | Tadbirlar |
+
+Kuylar `scripts/kuylar.py` dasturi bilan yaratilgan (Python + numpy, keyin ffmpeg bilan mp3 ga).
+Yangi kuy qo‘shish uchun .mp3 faylni `t/media/` ga qo‘ying va taklifnomada
+`"musiqa": "fayl-nomi"` deb yozing (`.mp3` siz).
