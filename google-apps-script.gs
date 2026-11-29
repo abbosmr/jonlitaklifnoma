@@ -17,14 +17,20 @@ var HEADERS = ['ID', 'Yuborilgan vaqt', 'Bo‘lim', 'Taklifnoma', 'Ismlar', 'Kun
                'Oila / Tashkilotchi', 'Manzil', 'Telefon', 'Holat'];
 var FIELDS = ['bolim', 'taklifnoma', 'ismlar', 'kun', 'soat', 'oila', 'manzil', 'telefon'];
 
-function sheet_() {
+// Mehmonlar javoblari (taklifnoma sahifasidagi "Kelaman / Kela olmayman")
+var RSVP_SHEET = 'Javoblar';
+var RSVP_HEADERS = ['Yuborilgan vaqt', 'Taklifnoma', 'Mehmon ismi', 'Javob', 'Necha kishi', 'Tabrik'];
+
+function sheet_(name, headers) {
+  name = name || SHEET_NAME;
+  headers = headers || HEADERS;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(SHEET_NAME);
+  var sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(HEADERS);
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
   }
   return sh;
 }
@@ -58,12 +64,14 @@ function doPost(e) {
   }
   var action = data.action || 'create';
   if (action === 'create') return create_(data);
+  if (action === 'rsvp') return rsvp_(data);
 
   // Quyidagi amallar faqat parol bilan
   var key = prop_('ADMIN_KEY');
   if (!key || data.key !== key) return json_({ ok: false, xato: 'Parol noto‘g‘ri' });
   if (action === 'list') return list_();
   if (action === 'status') return status_(data.id, data.holat);
+  if (action === 'rsvpList') return rsvpList_();
   return json_({ ok: false, xato: 'Noma’lum amal' });
 }
 
@@ -152,4 +160,41 @@ function notify_(d) {
       });
     }
   } catch (err) { console.error(err); }
+}
+
+function rsvp_(data) {
+  if (data.website) return json_({ ok: true });
+  var slug = String(data.taklifnoma || '');
+  var ism = String(data.ism || '').trim();
+  var javob = String(data.javob || '');
+  var soni = parseInt(data.soni, 10) || 0;
+  if (!/^[a-z0-9-]{1,60}$/.test(slug) || ism.length < 2 || ['Keladi', 'Kelmaydi'].indexOf(javob) === -1) {
+    return json_({ ok: false, xato: 'Ma’lumot to‘liq emas' });
+  }
+  soni = javob === 'Keladi' ? Math.max(1, Math.min(20, soni)) : 0;
+  var row = [new Date(), slug, clean_(ism, 80), javob, soni, clean_(data.tabrik, 500)];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    sheet_(RSVP_SHEET, RSVP_HEADERS).appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
+function rsvpList_() {
+  var values = sheet_(RSVP_SHEET, RSVP_HEADERS).getDataRange().getValues();
+  var tz = Session.getScriptTimeZone();
+  var rows = values.slice(1).filter(function (r) { return r[1]; }).map(function (r) {
+    var t = r[0] instanceof Date ? r[0] : new Date(r[0]);
+    return {
+      vaqt: t.getTime(),
+      vaqtMatn: Utilities.formatDate(t, tz, 'dd.MM.yyyy HH:mm'),
+      taklifnoma: String(r[1]), ism: String(r[2]), javob: String(r[3]),
+      soni: Number(r[4]) || 0, tabrik: String(r[5] || '')
+    };
+  });
+  rows.reverse();
+  return json_({ ok: true, javoblar: rows });
 }

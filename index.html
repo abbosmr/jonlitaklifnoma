@@ -92,6 +92,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-block:40px 60px}}
 
 /* Phone mockup */
+.demo-link{display:flex;width:max-content;margin:22px auto 0}
 .phone{width:min(320px,100%);margin:0 auto;border-radius:40px;background:linear-gradient(160deg,#2a261c,#0d0c0a);padding:11px;box-shadow:0 0 0 1px rgba(198,160,82,.5),0 40px 80px -30px rgba(198,160,82,.45)}
 .screen{border-radius:30px;overflow:hidden;background:var(--white);color:var(--ink)}
 .inv-top{background:var(--black);color:var(--white);padding:30px 20px 24px;text-align:center;position:relative}
@@ -102,7 +103,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .inv-body{padding:18px 18px 20px;display:grid;gap:12px;text-align:center}
 .inv-date{font-family:var(--display);font-weight:700;font-size:19px}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.count div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:7px 0;font-variant-numeric:tabular-nums}
+.count div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:7px 0;font-variant-numeric:lining-nums tabular-nums}
 .count b{display:block;font-family:var(--display);font-size:21px;line-height:1.1}
 .count small{font-size:10px;color:var(--muted)}
 .inv-place{font-size:12.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -215,7 +216,7 @@ section{padding-block:84px}
 .price.hot{background:var(--black);color:var(--white);border-color:var(--gold);box-shadow:0 30px 60px -36px rgba(143,108,34,.9)}
 .price .pname{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
 .price.hot .pname{color:var(--gold)}
-.price .sum{font-family:var(--display);font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.price .sum{font-family:var(--display);font-size:46px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;line-height:1}
 .price .sum small{font-family:var(--body);font-size:15px;font-weight:500;opacity:.7}
 .price ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
 .price li{display:flex;gap:10px;align-items:flex-start}
@@ -249,7 +250,7 @@ details p{padding:0 22px 20px;color:var(--muted)}
 .citem{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(198,160,82,.2);text-decoration:none;color:var(--white)}
 .citem .ic{width:40px;height:40px;border-radius:50%;background:var(--gold-grad);color:var(--black);display:grid;place-items:center;flex:none}
 .citem small{display:block;opacity:.65;font-size:13px}
-.citem b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}
+.citem b{font-size:17px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;word-break:break-word}
 .citem .copy{margin-left:auto;font-weight:600;font-size:13px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold-light);cursor:pointer;flex:none}
 @media (max-width:760px){.contact{grid-template-columns:1fr}}
 
@@ -355,6 +356,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         </div>
       </div>
 
+      <div>
       <div class="phone" aria-label="Taklifnoma namunasi">
         <div class="screen">
           <div class="inv-top">
@@ -362,7 +364,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="inv-names">Jasur<span>va</span>Madina</div>
           </div>
           <div class="inv-body">
-            <div class="inv-date">20-dekabr, shanba · 18:00</div>
+            <div class="inv-date">20-dekabr, yakshanba · 18:00</div>
             <div class="count">
               <div><b id="cd-d">00</b><small>kun</small></div>
               <div><b id="cd-h">00</b><small>soat</small></div>
@@ -385,6 +387,8 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
             <div class="rsvp-note" id="rsvp-note" aria-live="polite">Namuna: tugmani bosib ko‘ring</div>
           </div>
         </div>
+      </div>
+      <a class="btn btn-line-gold btn-sm demo-link" href="/t/jasur-madina" target="_blank" rel="noopener">To‘liq namunani ochish ↗</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>To‘yimizga taklif</title>
+<meta name="description" content="Sizni to‘yimizga lutfan taklif qilamiz.">
+<meta property="og:title" content="Sizni to‘yimizga taklif qilamiz">
+<meta property="og:description" content="Onlayn taklifnoma: sana, manzil va javob berish.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --white:#ffffff;
+  --cream:#fbf8f1;
+  --black:#0d0c0a;
+  --black-2:#17150f;
+  --ink:#1b1913;
+  --muted:#5f5849;
+  --line:#e9dfc8;
+  --gold:#c6a052;
+  --gold-deep:#8f6c22;
+  --gold-light:#ecd59a;
+  --gold-grad:linear-gradient(135deg,#8f6c22 0%,#c6a052 30%,#f1dc9c 50%,#c6a052 70%,#8f6c22 100%);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --script:"Great Vibes","Brush Script MT",cursive;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--black);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Sahifa: telefonda to'liq ekran, kompyuterda markazda */
+.page{max-width:480px;margin:0 auto;background:var(--white);min-height:100vh;position:relative;box-shadow:0 0 0 1px rgba(198,160,82,.25),0 0 80px rgba(198,160,82,.12)}
+@media (min-width:520px){body{background:radial-gradient(800px 500px at 50% 0%,#2a2518,var(--black) 70%) fixed}}
+section{padding:64px 24px;text-align:center;position:relative}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.dark{background:var(--black);color:var(--white)}
+.dark .eyebrow{color:var(--gold)}
+.cream{background:var(--cream)}
+.title{font-size:36px;margin-top:10px}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:18px auto}
+.divider::before,.divider::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+
+/* Kirib kelish animatsiyasi */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Muqova (konvert) ---------- */
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(600px 400px at 50% 20%,rgba(198,160,82,.22),transparent 70%),var(--black);color:var(--white);text-align:center;transition:opacity .8s ease,visibility .8s}
+.cover.gone{opacity:0;visibility:hidden}
+.cover-in{width:min(380px,100%);padding:44px 26px 38px;border:1px solid rgba(198,160,82,.6);outline:1px solid rgba(198,160,82,.3);outline-offset:-9px;border-radius:6px;display:grid;gap:14px;justify-items:center;animation:fadeUp 1s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cover .kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.cover .to{font-family:var(--display);font-style:italic;font-size:21px;color:rgba(255,255,255,.82)}
+.cover .names{font-family:var(--script);font-size:52px;line-height:1.05;color:var(--gold-light)}
+.cover .names span{display:block;font-family:var(--display);font-style:italic;font-size:22px;color:var(--white);margin:2px 0}
+.seal{margin-top:10px;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;background:var(--gold-grad);color:var(--black);display:grid;place-items:center;font-family:var(--script);font-size:27px;letter-spacing:-.02em;padding:0 0 4px 4px;box-shadow:0 0 0 6px rgba(198,160,82,.18),0 14px 30px -10px rgba(198,160,82,.7);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(198,160,82,.18),0 14px 30px -10px rgba(198,160,82,.7)}50%{box-shadow:0 0 0 14px rgba(198,160,82,.06),0 14px 30px -10px rgba(198,160,82,.7)}}
+.cover .hint{font-size:13px;color:rgba(255,255,255,.6)}
+
+/* ---------- Bosh qism ---------- */
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:48px 24px 72px;background:
+  radial-gradient(500px 360px at 50% 30%,rgba(198,160,82,.2),transparent 70%),var(--black);color:var(--white);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(198,160,82,.45);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:23px;border:1px solid rgba(198,160,82,.2);pointer-events:none}
+.hero-in{display:grid;gap:14px;justify-items:center;position:relative}
+.hero .orn{width:64px;height:64px;color:var(--gold)}
+.hero .kick{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero .names{font-weight:400;font-family:var(--script);font-size:clamp(60px,18vw,82px);line-height:1;color:var(--gold-light);margin-top:6px}
+.hero .names span{display:block;font-family:var(--display);font-style:italic;font-size:26px;color:var(--white);margin:6px 0}
+.photo{width:180px;height:220px;border-radius:999px 999px 14px 14px;object-fit:cover;border:2px solid var(--gold);margin:6px 0}
+.hero .date{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:.06em;margin-top:8px}
+.hero .date small{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
+.scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:grid;justify-items:center;gap:6px;text-decoration:none}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Taklif matni ---------- */
+.text p.body{font-family:var(--display);font-size:22px;line-height:1.5;color:var(--ink)}
+.sign{margin-top:26px;display:grid;gap:2px}
+.sign small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sign b{font-family:var(--script);font-weight:400;font-size:40px;line-height:1.2;color:var(--gold-deep)}
+
+/* ---------- Sana ---------- */
+.cal{margin:26px auto 0;max-width:320px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px}
+.cal-head{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:13.5px}
+.cal-grid .wd{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding-bottom:4px}
+.cal-grid span{height:34px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:lining-nums tabular-nums}
+.cal-grid .day{position:relative;background:var(--black);color:var(--gold-light);font-weight:700}
+.cal-grid .day::after{content:"";position:absolute;inset:-4px;border:1px solid var(--gold);border-radius:50%}
+.time-line{margin-top:20px;font-family:var(--display);font-size:22px;font-weight:600}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px auto 0;max-width:340px}
+.count div{background:var(--black);color:var(--white);border-radius:14px;padding:12px 0 10px;box-shadow:inset 0 0 0 1px rgba(198,160,82,.4)}
+.count b{display:block;font-family:var(--display);font-size:30px;line-height:1.05;color:var(--gold-light);font-variant-numeric:lining-nums tabular-nums}
+.count small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.count-done{margin-top:20px;font-family:var(--display);font-size:22px;color:var(--gold-deep)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold-grad);color:var(--black);box-shadow:0 10px 24px -14px rgba(143,108,34,.9)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-line{border-color:var(--black);color:var(--black);background:transparent}
+.dark .btn-line{border-color:var(--gold);color:var(--gold-light)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+
+/* ---------- Dastur ---------- */
+.timeline{list-style:none;margin:28px auto 0;padding:0;max-width:340px;text-align:left;position:relative}
+.timeline::before{content:"";position:absolute;left:66px;top:8px;bottom:8px;width:1px;background:rgba(198,160,82,.5)}
+.timeline li{display:grid;grid-template-columns:56px 1fr;gap:22px;align-items:baseline;padding:10px 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:62px;top:19px;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.timeline time{font-family:var(--display);font-size:22px;font-weight:600;color:var(--gold-light);text-align:right}
+.timeline span{color:rgba(255,255,255,.86)}
+
+/* ---------- Manzil ---------- */
+.venue{font-family:var(--display);font-size:30px;font-weight:600;margin-top:14px}
+.addr{color:var(--muted);margin-top:6px}
+.pin{width:58px;height:58px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--black);color:var(--gold)}
+
+/* ---------- Javob ---------- */
+.rsvp-card{margin:26px auto 0;max-width:380px;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.lead{color:var(--muted);margin-top:10px}
+.f{display:grid;gap:7px;margin-bottom:16px}
+.f label,.f .lbl{font-weight:600;font-size:14px}
+.f input,.f textarea{width:100%;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(198,160,82,.2)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice button{padding:13px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.choice button[aria-pressed="true"]{background:var(--black);color:var(--gold-light);border-color:var(--black)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--black);background:var(--white);font-size:22px;line-height:1;cursor:pointer;color:var(--black)}
+.stepper output{min-width:40px;text-align:center;font-family:var(--display);font-size:30px;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fdf0ee;color:#8a2a1c;font-size:14px}
+.err.show{display:block}
+.thanks{text-align:center;display:grid;gap:10px;justify-items:center;padding:6px 0}
+.thanks .seal-s{width:70px;height:70px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;color:var(--black)}
+.thanks h3{font-size:28px}
+.thanks p{color:var(--muted)}
+.link-btn{background:none;border:none;color:var(--gold-deep);font-weight:600;text-decoration:underline;cursor:pointer;font-size:14px}
+
+/* ---------- Pastki qism ---------- */
+.end{padding:56px 24px 90px}
+.end .names{font-family:var(--script);font-size:46px;color:var(--gold-light);line-height:1.1;margin-top:10px}
+.made{margin-top:30px;font-size:12px;color:rgba(255,255,255,.5)}
+.made a{color:var(--gold)}
+
+/* Musiqa tugmasi */
+.music{position:fixed;z-index:40;right:max(16px,calc(50% - 240px + 16px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,12,10,.88);backdrop-filter:blur(6px);color:var(--gold-light);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.music .eq{display:flex;gap:2px;align-items:end;height:16px}
+.music .eq i{width:3px;background:var(--gold);border-radius:2px;height:4px}
+.music.on .eq i{animation:eq 1s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:.25s}.music.on .eq i:nth-child(3){animation-delay:.5s}.music.on .eq i:nth-child(4){animation-delay:.12s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.music .off{position:absolute;width:30px;height:1.5px;background:var(--gold-light);transform:rotate(-45deg)}
+.music.on .off{display:none}
+
+/* Topilmadi */
+.missing{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:var(--white)}
+.missing h1{font-size:34px;color:var(--gold-light)}
+.missing p{color:rgba(255,255,255,.7);margin:10px 0 22px}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="28" r="11"/><path d="M14 14l4-6 4 6M26 14l4-6 4 6" stroke-linejoin="round"/></g></symbol>
+  <symbol id="i-flower" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-3-12 0-14 3 2 3 8 0 14zM24 28c3 6 3 12 0 14-3-2-3-8 0-14zM20 24c-6 3-12 3-14 0 2-3 8-3 14 0zM28 24c6-3 12-3 14 0-2 3-8 3-14 0z"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+</svg>
+
+<div class="cover" id="cover" hidden>
+  <div class="cover-in">
+    <div class="kick" id="c-kick">Nikoh to‘yiga taklif</div>
+    <div class="to">Hurmatli mehmon,</div>
+    <div class="names" id="c-names"></div>
+    <button type="button" class="seal" id="open" aria-label="Taklifnomani ochish"></button>
+    <div class="hint">Taklifnomani ochish uchun muhrni bosing</div>
+  </div>
+</div>
+
+<div class="page" id="page" hidden>
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <svg class="orn" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-rings"/></svg>
+      <div class="kick" id="h-kick">Nikoh to‘yiga taklif</div>
+      <img class="photo" id="h-photo" alt="" hidden>
+      <h1 class="names" id="h-names"></h1>
+      <div class="date" id="h-date"></div>
+    </div>
+    <a class="scroll" href="#taklif" aria-label="Pastga">Batafsil<i></i></a>
+  </section>
+
+  <section class="text" id="taklif">
+    <div class="reveal">
+      <span class="eyebrow">Taklifnoma</span>
+      <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use href="#i-flower"/></svg></div>
+      <p class="body" id="t-body"></p>
+      <div class="sign"><small>Hurmat bilan,</small><b id="t-family"></b></div>
+    </div>
+  </section>
+
+  <section class="cream" id="sana">
+    <div class="reveal">
+      <span class="eyebrow">To‘y sanasi</span>
+      <h2 class="title" id="d-weekday"></h2>
+      <div class="cal" aria-hidden="true">
+        <div class="cal-head" id="cal-head"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="time-line" id="d-time"></div>
+      <div class="count" id="count" role="timer" aria-label="To‘ygacha qolgan vaqt">
+        <div><b id="cd-d">0</b><small>kun</small></div>
+        <div><b id="cd-h">0</b><small>soat</small></div>
+        <div><b id="cd-m">0</b><small>daqiqa</small></div>
+        <div><b id="cd-s">0</b><small>soniya</small></div>
+      </div>
+      <p class="count-done" id="count-done" hidden>To‘y bo‘lib o‘tdi. Tashrifingiz uchun rahmat!</p>
+      <div class="btns"><a class="btn btn-line" id="cal-add" target="_blank" rel="noopener">Taqvimga qo‘shish</a></div>
+    </div>
+  </section>
+
+  <section class="dark" id="dastur" hidden>
+    <div class="reveal">
+      <span class="eyebrow">Bayram dasturi</span>
+      <h2 class="title">Kecha qanday o‘tadi</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section id="manzil">
+    <div class="reveal">
+      <div class="pin"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></div>
+      <span class="eyebrow" style="display:block;margin-top:16px">Manzil</span>
+      <h2 class="venue" id="v-name"></h2>
+      <p class="addr" id="v-addr"></p>
+      <div class="btns">
+        <a class="btn btn-gold" id="v-yandex" target="_blank" rel="noopener">Yandex xaritada</a>
+        <a class="btn btn-line" id="v-google" target="_blank" rel="noopener">Google xaritada</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream" id="javob">
+    <div class="reveal">
+      <span class="eyebrow">Javobingizni kutamiz</span>
+      <h2 class="title">Kela olasizmi?</h2>
+      <p class="lead" id="r-lead">Iltimos, kelish-kelmasligingizni bildiring.</p>
+      <div class="rsvp-card" id="rsvp-card"></div>
+    </div>
+  </section>
+
+  <section class="dark end">
+    <div class="reveal">
+      <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use href="#i-rings"/></svg></div>
+      <p style="font-family:var(--display);font-size:21px;font-style:italic;color:rgba(255,255,255,.8)">Sizni intiqlik bilan kutamiz!</p>
+      <div class="names" id="e-names"></div>
+      <p class="made">Taklifnoma <a href="/" target="_blank" rel="noopener">Onlayn Taklifnoma</a> orqali yaratildi</p>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="music" id="music" aria-label="Musiqani yoqish" aria-pressed="false" hidden>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="off" aria-hidden="true"></span>
+</button>
+
+<div class="missing" id="missing" hidden>
+  <div>
+    <h1>Taklifnoma topilmadi</h1>
+    <p>Havola noto‘g‘ri bo‘lishi mumkin. Taklifnoma egasidan havolani qayta so‘rang.</p>
+    <a class="btn btn-gold" href="/">Bosh sahifa</a>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var OYLAR=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+  var KUNLAR=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"];
+  var TZ=5; // Toshkent vaqti (UTC+5)
+  function $(id){return document.getElementById(id)}
+  function pad(n){return (n<10?"0":"")+n}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+  /* ---------- Qaysi taklifnoma? /t/jasur-madina yoki ?id=jasur-madina ---------- */
+  var slug=new URLSearchParams(location.search).get("id")||"";
+  if(!slug){
+    var parts=location.pathname.replace(/\/+$/,"").split("/");
+    var last=parts[parts.length-1]||"";
+    if(last&&last!=="t"&&!/\.html?$/.test(last)) slug=decodeURIComponent(last);
+  }
+  slug=slug.toLowerCase();
+  if(!/^[a-z0-9-]{1,60}$/.test(slug)){showMissing();return;}
+
+  fetch("data/"+slug+".json",{cache:"no-cache"})
+    .then(function(r){if(!r.ok) throw 0; return r.json()})
+    .then(render,showMissing);
+
+  function showMissing(){
+    document.body.classList.remove("locked");
+    $("missing").hidden=false;
+    document.title="Taklifnoma topilmadi";
+  }
+
+  /* ---------- Sana (Toshkent vaqtida) ---------- */
+  function parseDate(s){
+    // "2026-12-20T18:00" — Toshkent vaqti deb olinadi
+    var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s||"");
+    if(!m) return null;
+    var y=+m[1],mo=+m[2]-1,d=+m[3],h=+(m[4]||0),mi=+(m[5]||0);
+    return {y:y,mo:mo,d:d,h:h,mi:mi,ts:Date.UTC(y,mo,d,h-TZ,mi),wd:new Date(Date.UTC(y,mo,d)).getUTCDay()};
+  }
+
+  function render(D){
+    var nikoh=D.tur!=="sunnat"&&D.tur!=="tadbir";
+    var a=D.kuyov||"", b=D.kelin||"";
+    var dt=parseDate(D.sana);
+    if(!dt||!a){showMissing();return;}
+
+    document.title=a+" va "+b+" — to‘yga taklif";
+    var mono=(a.charAt(0)+(b?"&"+b.charAt(0):"")).toUpperCase();
+
+    /* Ismlar */
+    function names(el){
+      el.textContent="";
+      el.appendChild(document.createTextNode(a));
+      if(b){var s=document.createElement("span");s.textContent="va";el.appendChild(s);el.appendChild(document.createTextNode(b));}
+    }
+    names($("c-names")); names($("h-names"));
+    $("e-names").textContent=b?(a+" & "+b):a;
+    $("open").textContent=mono;
+    if(!nikoh){$("c-kick").textContent=$("h-kick").textContent="To‘yga taklif";}
+
+    if(D.rasm){var img=$("h-photo");img.src=D.rasm;img.alt=a+(b?" va "+b:"");img.hidden=false;}
+
+    var dateLong=dt.d+"-"+OYLAR[dt.mo]+", "+dt.y;
+    $("h-date").textContent="";
+    $("h-date").appendChild(document.createTextNode(pad(dt.d)+" · "+pad(dt.mo+1)+" · "+dt.y));
+    var sm=document.createElement("small");sm.textContent=KUNLAR[dt.wd]+", soat "+pad(dt.h)+":"+pad(dt.mi);$("h-date").appendChild(sm);
+
+    /* Matn */
+    $("t-body").textContent=D.matn||"Sizni to‘yimizga lutfan taklif etamiz.";
+    $("t-family").textContent=D.oila||"";
+
+    /* Taqvim */
+    var wdEl=$("d-weekday");wdEl.textContent=cap(KUNLAR[dt.wd])+", ";
+    var nw=document.createElement("span");nw.style.whiteSpace="nowrap";nw.textContent=dateLong;wdEl.appendChild(nw);
+    $("cal-head").textContent=cap(OYLAR[dt.mo])+" "+dt.y;
+    var g=$("cal-grid");
+    ["Du","Se","Ch","Pa","Ju","Sh","Ya"].forEach(function(w){var e=document.createElement("span");e.className="wd";e.textContent=w;g.appendChild(e)});
+    var first=(new Date(Date.UTC(dt.y,dt.mo,1)).getUTCDay()+6)%7;
+    var days=new Date(Date.UTC(dt.y,dt.mo+1,0)).getUTCDate();
+    for(var i=0;i<first;i++) g.appendChild(document.createElement("span"));
+    for(var d=1;d<=days;d++){var c=document.createElement("span");c.textContent=d;if(d===dt.d) c.className="day";g.appendChild(c);}
+    $("d-time").textContent="Soat "+pad(dt.h)+":"+pad(dt.mi);
+
+    /* Taymer */
+    function tick(){
+      var s=Math.floor((dt.ts-Date.now())/1000);
+      if(s<=0){$("count").hidden=true;$("count-done").hidden=false;return false;}
+      $("cd-d").textContent=Math.floor(s/86400);
+      $("cd-h").textContent=pad(Math.floor(s%86400/3600));
+      $("cd-m").textContent=pad(Math.floor(s%3600/60));
+      $("cd-s").textContent=pad(s%60);
+      return true;
+    }
+    if(tick()){var timer=setInterval(function(){if(!tick()) clearInterval(timer)},1000);}
+
+    /* Manzil */
+    var M=D.manzil||{};
+    var where=[M.nomi,M.manzil].filter(Boolean).join(", ");
+    $("v-name").textContent=M.nomi||"";
+    $("v-addr").textContent=M.manzil||"";
+    var q=encodeURIComponent(where);
+    $("v-yandex").href=M.xarita||("https://yandex.uz/maps/?text="+q);
+    $("v-google").href="https://www.google.com/maps/search/?api=1&query="+q;
+
+    /* Taqvimga qo'shish (Google Calendar) */
+    function gstamp(ts){var x=new Date(ts);return x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+"T"+pad(x.getUTCHours())+pad(x.getUTCMinutes())+"00Z"}
+    $("cal-add").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(a+(b?" va "+b:"")+" to‘yi")+"&dates="+gstamp(dt.ts)+"/"+gstamp(dt.ts+4*3600000)+"&location="+q+"&details="+encodeURIComponent(location.href);
+
+    /* Dastur */
+    if(D.dastur&&D.dastur.length){
+      var tl=$("timeline");
+      D.dastur.forEach(function(p){
+        var li=document.createElement("li"),t=document.createElement("time"),n=document.createElement("span");
+        t.textContent=p.vaqt;n.textContent=p.nomi;li.appendChild(t);li.appendChild(n);tl.appendChild(li);
+      });
+      $("dastur").hidden=false;
+    }
+
+    /* Javob muddati */
+    var dl=parseDate(D.javob_muddati);
+    if(dl) $("r-lead").textContent="Iltimos, "+dl.d+"-"+OYLAR[dl.mo]+"gacha kelish-kelmasligingizni bildiring.";
+
+    buildRsvp(D);
+    setupMusic(D.musiqa);
+
+    $("cover").hidden=false;
+    $("page").hidden=false;
+    $("open").addEventListener("click",openInvite);
+  }
+
+  function openInvite(){
+    $("cover").classList.add("gone");
+    document.body.classList.remove("locked");
+    $("music").hidden=false;
+    music.play();
+    setTimeout(function(){$("cover").hidden=true},900);
+    revealAll();
+  }
+
+  function revealAll(){
+    var els=[].slice.call(document.querySelectorAll(".reveal"));
+    if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  /* ---------- Javob (RSVP) ---------- */
+  function buildRsvp(D){
+    var card=$("rsvp-card"), key="rsvp_"+slug, saved=null;
+    try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+    if(saved){showThanks(saved);return;}
+    card.textContent="";
+
+    var form=document.createElement("form");form.noValidate=true;
+    form.innerHTML=
+      '<div class="f"><label for="r-name">Ismingiz</label><input id="r-name" name="ism" autocomplete="name" maxlength="80" placeholder="Masalan: Aziz aka, oilasi bilan"></div>'+
+      '<div class="f"><span class="lbl" id="r-ans-l">Javobingiz</span><div class="choice" role="group" aria-labelledby="r-ans-l">'+
+        '<button type="button" data-v="Keladi" aria-pressed="false">Albatta kelaman</button>'+
+        '<button type="button" data-v="Kelmaydi" aria-pressed="false">Afsuski, kela olmayman</button></div></div>'+
+      '<div class="f" id="r-count" hidden><span class="lbl" id="r-cnt-l">Necha kishi bo‘lasiz?</span><div class="stepper" role="group" aria-labelledby="r-cnt-l">'+
+        '<button type="button" data-d="-1" aria-label="Kamaytirish">−</button><output id="r-n">1</output><button type="button" data-d="1" aria-label="Ko‘paytirish">+</button></div></div>'+
+      '<div class="f"><label for="r-wish">Tabrik yoki istak <span style="font-weight:400;color:var(--muted)">(ixtiyoriy)</span></label><textarea id="r-wish" name="tabrik" maxlength="500" placeholder="Yoshlarga tilaklaringiz…"></textarea></div>'+
+      '<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>'+
+      '<button type="submit" class="btn btn-dark" style="width:100%">Javobni yuborish</button>'+
+      '<div class="err" role="alert"></div>';
+    card.appendChild(form);
+
+    var ans="", n=1, nameI=form.querySelector("#r-name"), err=form.querySelector(".err"), send=form.querySelector("[type=submit]");
+    [].forEach.call(form.querySelectorAll(".choice button"),function(b){
+      b.addEventListener("click",function(){
+        ans=b.dataset.v;
+        [].forEach.call(form.querySelectorAll(".choice button"),function(x){x.setAttribute("aria-pressed",String(x===b))});
+        form.querySelector("#r-count").hidden=ans!=="Keladi";
+      });
+    });
+    [].forEach.call(form.querySelectorAll(".stepper button"),function(b){
+      b.addEventListener("click",function(){n=Math.max(1,Math.min(20,n+(+b.dataset.d)));form.querySelector("#r-n").textContent=n;});
+    });
+
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      err.classList.remove("show");
+      var ism=nameI.value.trim();
+      if(ism.length<2){err.textContent="Iltimos, ismingizni yozing.";err.classList.add("show");nameI.focus();return;}
+      if(!ans){err.textContent="Iltimos, “Albatta kelaman” yoki “Kela olmayman” tugmasini tanlang.";err.classList.add("show");return;}
+      var data={action:"rsvp",taklifnoma:slug,ism:ism,javob:ans,soni:ans==="Keladi"?n:0,tabrik:form.querySelector("#r-wish").value.trim(),website:form.querySelector("[name=website]").value};
+      send.disabled=true;send.textContent="Yuborilmoqda…";
+      submit(data).then(function(){
+        var s={ism:ism,javob:ans,soni:data.soni};
+        try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}
+        showThanks(s);
+      },function(){
+        send.disabled=false;send.textContent="Qayta yuborish";
+        err.textContent="Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.";err.classList.add("show");
+      });
+    });
+
+    function showThanks(s){
+      card.textContent="";
+      var box=document.createElement("div");box.className="thanks";box.setAttribute("role","status");
+      box.innerHTML='<div class="seal-s"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3></h3><p></p>';
+      box.querySelector("h3").textContent="Rahmat, "+s.ism+"!";
+      box.querySelector("p").textContent=s.javob==="Keladi"
+        ?"Javobingiz qabul qilindi. Sizni "+s.soni+" kishi bo‘lib kutamiz!"
+        :"Javobingiz qabul qilindi. Afsus, lekin tabriklaringiz uchun rahmat!";
+      var again=document.createElement("button");again.type="button";again.className="link-btn";again.textContent="Javobni o‘zgartirish";
+      again.addEventListener("click",function(){try{localStorage.removeItem(key)}catch(e){} buildRsvp(D);});
+      box.appendChild(again);
+      card.appendChild(box);
+    }
+  }
+
+  function submit(data){
+    var api=(window.TAKLIFNOMA_API||"").trim();
+    if(!api){
+      console.warn("TAKLIFNOMA_API sozlanmagan: javob faqat shu brauzerda saqlandi.");
+      return new Promise(function(r){setTimeout(r,400)});
+    }
+    return fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(j){if(!j||!j.ok) throw new Error(j&&j.xato||"xato")});
+  }
+
+  /* ---------- Musiqa ---------- */
+  var music={play:function(){},pause:function(){},on:false};
+  function setupMusic(src){
+    var btn=$("music");
+    if(src){
+      var au=new Audio(src);au.loop=true;au.preload="auto";
+      music.play=function(){au.play().then(function(){set(true)},function(){set(false)})};
+      music.pause=function(){au.pause();set(false)};
+    }else{
+      var box=musicBox();
+      if(!box){btn.remove();return;}
+      music.play=function(){box.start();set(true)};
+      music.pause=function(){box.stop();set(false)};
+    }
+    function set(on){music.on=on;btn.classList.toggle("on",on);btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",on?"Musiqani o‘chirish":"Musiqani yoqish")}
+    btn.addEventListener("click",function(){music.on?music.pause():music.play()});
+  }
+
+  // Musiqa fayli berilmasa — brauzerning o'zida chalinadigan muloyim "musiqa qutisi" kuyi
+  function musicBox(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return null;
+    var ctx=null,master,timer=null,next=0,step=0;
+    var BEAT=0.42; // 3/4 o'lchovdagi vals
+    var CH=[[50,62,66,69],[47,59,62,66],[43,59,62,67],[45,61,64,69],[50,62,66,69],[47,59,62,66],[43,55,62,67],[45,57,61,64]];
+    var MEL=[[78,0,76],[74,0,73],[71,0,74],[73,0,0],[78,81,78],[76,0,74],[74,76,78],[76,0,0],
+             [81,0,78],[76,0,74],[71,74,79],[76,0,0],[78,76,74],[73,74,76],[74,0,0],[0,0,0]];
+    function f(m){return 440*Math.pow(2,(m-69)/12)}
+    function init(){
+      ctx=new AC();
+      master=ctx.createGain();master.gain.value=0.16;
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;
+      var dly=ctx.createDelay();dly.delayTime.value=BEAT*0.75;
+      var fb=ctx.createGain();fb.gain.value=0.28;
+      master.connect(lp);lp.connect(ctx.destination);
+      lp.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(ctx.destination);
+    }
+    function note(m,t,dur,vol){
+      if(!m) return;
+      var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";o2.type="triangle";o.frequency.value=f(m);o2.frequency.value=f(m)*2;
+      var g2=ctx.createGain();g2.gain.value=0.12;
+      o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05);
+    }
+    function schedule(){
+      while(next<ctx.currentTime+1.2){
+        var bar=Math.floor(step/3)%16, beat=step%3, ch=CH[bar%8];
+        if(beat===0) note(ch[0],next,BEAT*3,0.32);
+        else{note(ch[1],next,BEAT*1.6,0.12);note(ch[2],next,BEAT*1.6,0.10);note(ch[3],next+BEAT/2,BEAT*1.4,0.08);}
+        note(MEL[bar][beat],next,BEAT*2.4,0.26);
+        next+=BEAT;step++;
+      }
+    }
+    return{
+      start:function(){
+        if(!ctx) init();
+        ctx.resume();
+        if(timer) return;
+        next=ctx.currentTime+0.1;
+        timer=setInterval(schedule,200);schedule();
+      },
+      stop:function(){clearInterval(timer);timer=null;if(ctx) ctx.suspend();}
+    };
+  }
+})();
+</script>
+</body>
+</html>
