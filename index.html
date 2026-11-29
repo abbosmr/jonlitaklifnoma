@@ -1002,7 +1002,15 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 
     form.addEventListener("submit",function(e){
       e.preventDefault();
-      if(sending||!update()) return;
+      if(sending) return;
+      if(!update()){
+        err.textContent="Iltimos, barcha qatorlarni to‘g‘ri to‘ldiring."; err.classList.add("show");
+        var bad=form.querySelector(".f:not(.done):not(.loc), .f.bad"); if(bad) bad.scrollIntoView({block:"center",behavior:"smooth"});
+        return;
+      }
+      try{ submitForm(); }catch(ex){ console.error(ex); sending=false; send.disabled=false; send.innerHTML=SEND_HTML; showError(err); }
+    });
+    function submitForm(){
       var v={};
       [].forEach.call(form.elements,function(x){if(x.name) v[x.name]=x.value.trim()});
       var k=v.kun.split("-");
@@ -1027,10 +1035,11 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         form.reset();                       // forma (savat) tozalanadi
         showThanks(data);
       },function(e){
+        console.error(e);
         sending=false; send.disabled=false; send.innerHTML=SEND_HTML;
         showError(err,e&&e.userMessage);
       });
-    });
+    }
 
     body.appendChild(form);
     dlg.showModal();
@@ -1044,12 +1053,17 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     box.appendChild(document.createTextNode((detail?detail+". ":"Buyurtmani yuborib bo‘lmadi. ")+"Iltimos, qayta urinib ko‘ring yoki telefon orqali bog‘laning: "));
     var a=el("a",{href:"tel:"+tel.replace(/[^\d+]/g,""),text:tel}); box.appendChild(a);
     box.classList.add("show");
+    box.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
 
   // Asosiy yo'l: Netlify funksiyasi orqali Telegram'ga. Qo'shimcha: Google Jadvalga nusxa (admin sahifasi uchun).
   function submitOrder(data){
     if(current&&!current.saved){current.saved=true;backupToSheet(data);}   // jadvalga faqat bir marta
-    return fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    // 20 soniyada javob kelmasa — xato deb hisoblaymiz (so'rov osilib qolmasin)
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl) ctrl.abort()},20000);
+    return fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+      .finally(function(){clearTimeout(timer)})
       .then(function(r){
         return r.json().catch(function(){return {}}).then(function(j){
           if(!r.ok||!j.ok){var e=new Error(j.xato||("HTTP "+r.status)); if(r.status===400||r.status===429) e.userMessage=j.xato; throw e;}
