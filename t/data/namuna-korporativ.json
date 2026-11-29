@@ -1,0 +1,33 @@
+{
+  "tur": "tadbir",
+  "dizayn": "korporativ",
+  "nomi": "Yangi yil",
+  "sarlavha": "Korporativ kechaga taklif",
+  "izoh": "Jamoamiz bilan bayram kechasi",
+  "sana": "2026-12-27T19:00",
+  "oila": "Kompaniya rahbariyati",
+  "matn": "Hurmatli hamkasb! Yangi yil munosabati bilan o‘tkaziladigan korporativ kechamizga Sizni lutfan taklif etamiz.",
+  "manzil": {
+    "nomi": "“Yulduz” mehmonxonasi",
+    "manzil": "Toshkent shahri, Islom Karimov ko‘chasi",
+    "xarita": ""
+  },
+  "dastur": [
+    {
+      "vaqt": "19:00",
+      "nomi": "Mehmonlarni kutib olish"
+    },
+    {
+      "vaqt": "19:30",
+      "nomi": "Yil yakunlari va taqdirlash"
+    },
+    {
+      "vaqt": "20:00",
+      "nomi": "Bayram dasturi"
+    }
+  ],
+  "javob_muddati": "2026-12-20",
+  "musiqa": "",
+  "rasm": "",
+  "telefon": ""
+}

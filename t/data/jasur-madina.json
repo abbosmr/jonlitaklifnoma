@@ -1,5 +1,6 @@
 {
   "tur": "nikoh",
+  "dizayn": "oltin-uzuklar",
   "kuyov": "Jasur",
   "kelin": "Madina",
   "sana": "2026-12-20T18:00",
@@ -11,10 +12,22 @@
     "xarita": ""
   },
   "dastur": [
-    { "vaqt": "18:00", "nomi": "Mehmonlarni kutib olish" },
-    { "vaqt": "18:30", "nomi": "Kelin-kuyovning kirib kelishi" },
-    { "vaqt": "19:00", "nomi": "Bayram dasturxoni va tabriklar" },
-    { "vaqt": "22:00", "nomi": "Kechaning yakuni" }
+    {
+      "vaqt": "18:00",
+      "nomi": "Mehmonlarni kutib olish"
+    },
+    {
+      "vaqt": "18:30",
+      "nomi": "Kelin-kuyovning kirib kelishi"
+    },
+    {
+      "vaqt": "19:00",
+      "nomi": "Bayram dasturxoni va tabriklar"
+    },
+    {
+      "vaqt": "22:00",
+      "nomi": "Kechaning yakuni"
+    }
   ],
   "javob_muddati": "2026-12-15",
   "musiqa": "",

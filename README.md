@@ -66,15 +66,34 @@ Dizayn turi: `v-noir`, `v-ivory`, `v-gold`, `v-lattice`, `v-arch`.
 
 ## Mijoz uchun taklifnoma yaratish
 
-Namuna: **`/t/jasur-madina`** (ma’lumotlari `t/data/jasur-madina.json` faylida).
+Har bir dizaynning tayyor namunasi bor. Mijoz tanlagan dizayn namunasini asos qilib oling:
 
-1. `t/data/jasur-madina.json` faylini nusxalab, yangi nom bering, masalan
+| Dizayn (saytdagi nomi) | `dizayn` qiymati | Namuna fayli |
+|---|---|---|
+| Oltin toj (sunnat) | `oltin-toj` | `t/data/namuna-oltin-toj.json` |
+| Shahzodalar (sunnat) | `shahzodalar` | `t/data/namuna-shahzodalar.json` |
+| Milliy naqsh (sunnat) | `milliy-naqsh` | `t/data/namuna-milliy-naqsh.json` |
+| Oltin uzuklar (nikoh) | `oltin-uzuklar` | `t/data/jasur-madina.json` |
+| Oq atirgul (nikoh) | `oq-atirgul` | `t/data/namuna-oq-atirgul.json` |
+| Oltin ark (nikoh) | `oltin-ark` | `t/data/namuna-oltin-ark.json` |
+| Oltin yubiley (tadbir) | `oltin-yubiley` | `t/data/namuna-oltin-yubiley.json` |
+| Tug‘ilgan kun (tadbir) | `tugilgan-kun` | `t/data/namuna-tugilgan-kun.json` |
+| Korporativ (tadbir) | `korporativ` | `t/data/namuna-korporativ.json` |
+
+1. Kerakli namuna faylini nusxalab, yangi nom bering, masalan
    `t/data/sardor-laylo.json`. Nomda faqat kichik lotin harflari, raqam va `-` bo‘lsin.
+   `namuna-` bilan boshlanadigan nomlarni ishlatmang — ular saytdagi namunalar.
 2. Fayl ichidagi ma’lumotlarni mijoz yuborgan ma’lumotlar bilan almashtiring:
 
    | Maydon | Nima yoziladi |
    |---|---|
-   | `kuyov`, `kelin` | Ismlar |
+   | `tur` | `nikoh`, `sunnat` yoki `tadbir` |
+   | `dizayn` | Yuqoridagi jadvaldan |
+   | `kuyov`, `kelin` | Nikoh to‘yi: ismlar |
+   | `bolalar` | Sunnat to‘yi: `["Abdulloh", "Umar"]` (bitta yoki bir nechta) |
+   | `nomi` | Tadbir: katta yoziladigan nom, masalan `"60 yosh"` yoki `"Soliha"` |
+   | `sarlavha` | (ixtiyoriy) Tepadagi yozuv, masalan `"Yubileyga taklif"` |
+   | `izoh` | (ixtiyoriy) Nom ostidagi kichik yozuv, masalan `"5 yoshga to‘lyapti!"` |
    | `sana` | To‘y kuni va soati, Toshkent vaqtida: `"2026-12-20T18:00"` |
    | `oila` | Taklif qiluvchi oila: `"Aliyevlar oilasi"` |
    | `matn` | Taklif matni |
