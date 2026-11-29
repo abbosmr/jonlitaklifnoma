@@ -152,12 +152,11 @@ Mehmonlar javoblari ishlashi uchun Google’dagi kod ham yangilangan bo‘lishi 
 ## Musiqa
 
 `t/media/` papkasidagi kuylar. “Oq tong”, “Shodiyona” va “Tantana” shu loyiha uchun noldan
-yaratilgan original kuylar. “To‘ylar muborak” esa sayt egasi tomonidan qo‘shilgan xonanda qo‘shig‘i —
-undan foydalanish huquqi uchun sayt egasi javobgar:
+yaratilgan original kuylar. “To‘ylar muborak” (Yig‘itali Abduqulov) ijrochi ruxsati bilan ishlatiladi:
 
 | Fayl | Nomi | Uslubi | Qaysi taklifnomada |
 |---|---|---|---|
-| `toylar-muborak.mp3` | To‘ylar muborak (Yig‘itali Abduqulov), 12-soniyadan | Xonanda ijrosi | Nikoh to‘yi (standart) |
+| `toylar-muborak.mp3` | To‘ylar muborak (Yig‘itali Abduqulov), 12-soniyadan | Xonanda ijrosi, ijrochi ruxsati bilan | Nikoh to‘yi (standart) |
 | `nikoh.mp3` | Oq tong | Sekin, romantik pianino | Nikoh to‘yi uchun muqobil: `"musiqa": "nikoh"` |
 | `sunnat.mp3` | Shodiyona | Quvnoq qo‘ng‘iroqchalar va doira | Sunnat to‘yi |
 | `tadbir.mp3` | Tantana | Tantanali, ulug‘vor | Tadbirlar |
