@@ -461,7 +461,8 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
 
     buildRsvp(D);
     // Musiqa: bo'sh bo'lsa — turga mos kuy; "nikoh"/"sunnat"/"tadbir" — kutubxonadagi kuy; aks holda fayl manzili
-    var mus=String(D.musiqa||tur).trim();
+    var STANDART={nikoh:"toylar-muborak",sunnat:"sunnat",tadbir:"tadbir"}; // har bir tur uchun standart kuy
+    var mus=String(D.musiqa||STANDART[tur]).trim();
     if(/^[a-z0-9-]+$/.test(mus)) mus="media/"+mus+".mp3";
     setupMusic(mus);
 
