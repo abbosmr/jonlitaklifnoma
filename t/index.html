@@ -186,6 +186,11 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
 .music .off{position:absolute;width:30px;height:1.5px;background:var(--gold-light);transform:rotate(-45deg)}
 .music.on .off{display:none}
 
+/* Yuklanish */
+.loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--black);z-index:60}
+.loading span{width:46px;height:46px;border-radius:50%;border:2px solid rgba(198,160,82,.25);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 /* Topilmadi */
 .missing{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:var(--white)}
 .missing h1{font-size:34px;color:var(--gold-light)}
@@ -203,6 +208,8 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
   <symbol id="i-moon" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M30 8a16 16 0 1010 26A13 13 0 0130 8z"/><path d="M34 14l1.2 3 3 1.2-3 1.2L34 22.4l-1.2-3-3-1.2 3-1.2z"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
 </svg>
+
+<div class="loading" id="loading" role="status" aria-label="Taklifnoma yuklanmoqda"><span></span></div>
 
 <div class="cover" id="cover" hidden>
   <div class="cover-in panel">
@@ -328,13 +335,29 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
     if(last&&last!=="t"&&!/\.html?$/.test(last)) slug=decodeURIComponent(last);
   }
   slug=slug.toLowerCase();
-  if(!/^[a-z0-9-]{1,60}$/.test(slug)){showMissing();return;}
 
-  fetch("data/"+slug+".json",{cache:"no-cache"})
-    .then(function(r){if(!r.ok) throw 0; return r.json()})
-    .then(render,showMissing);
+  // Admin sahifasidan "Oldindan ko'rish": ma'lumot havolaning o'zida (#d=...) keladi, javoblar yuborilmaydi
+  var PREVIEW=null;
+  if(location.hash.indexOf("#d=")===0){
+    try{PREVIEW=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
+  }
+  if(PREVIEW){slug="oldindan-korish";Promise.resolve(PREVIEW).then(render).catch(function(e){console.error(e);showMissing()});}  // keyingi qatorlardagi sozlamalar yuklangach
+  else if(!/^[a-z0-9-]{1,60}$/.test(slug)) showMissing();
+  else{
+    // Avval saytdagi fayl (namunalar), topilmasa — admin tasdiqlagan taklifnoma (Google Jadvaldan)
+    fetch("data/"+slug+".json",{cache:"no-cache"})
+      .then(function(r){if(!r.ok) throw 0; return r.json()})
+      .catch(function(){
+        var api=(window.TAKLIFNOMA_API||"").trim();
+        if(!api) throw 0;
+        return fetch(api+"?t="+encodeURIComponent(slug)).then(function(r){return r.json()})
+          .then(function(j){if(!j||!j.ok||!j.taklifnoma) throw 0; return j.taklifnoma});
+      })
+      .then(render).catch(function(e){if(e) console.error(e); showMissing();});
+  }
 
   function showMissing(){
+    $("loading").hidden=true;
     document.body.classList.remove("locked");
     $("missing").hidden=false;
     document.title="Taklifnoma topilmadi";
@@ -439,6 +462,7 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
     $("v-addr").textContent=M.manzil||"";
     var q=encodeURIComponent(where);
     $("v-yandex").href=M.xarita||("https://yandex.uz/maps/?text="+q);
+    if(M.xarita) $("v-yandex").textContent="Xaritada ochish";   // mijoz bergan aniq joylashuv
     $("v-google").href="https://www.google.com/maps/search/?api=1&query="+q;
 
     /* Taqvimga qo'shish (Google Calendar) */
@@ -466,6 +490,7 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
     if(/^[a-z0-9-]+$/.test(mus)) mus="media/"+mus+".mp3";
     setupMusic(mus);
 
+    $("loading").hidden=true;
     $("cover").hidden=false;
     $("page").hidden=false;
     $("open").addEventListener("click",openInvite);
@@ -490,6 +515,7 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
   /* ---------- Javob (RSVP) ---------- */
   function buildRsvp(D){
     var card=$("rsvp-card"), key="rsvp_"+slug, saved=null;
+    if(PREVIEW){card.textContent="Oldindan ko‘rish rejimi: mehmonlar javobi bu yerda yuborilmaydi. Tasdiqlangan havolada forma ishlaydi.";return;}
     try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
     if(saved){showThanks(saved);return;}
     card.textContent="";

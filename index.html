@@ -851,6 +851,8 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
   };
   var HAFTA=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"];
   var ORDER_URL="/.netlify/functions/buyurtma";
+  var DIZAYN={"Oltin toj":"oltin-toj","Shahzodalar":"shahzodalar","Milliy naqsh":"milliy-naqsh","Oltin uzuklar":"oltin-uzuklar",
+    "Oq atirgul":"oq-atirgul","Oltin ark":"oltin-ark","Oltin yubiley":"oltin-yubiley","Tug‘ilgan kun":"tugilgan-kun","Korporativ":"korporativ"};
 
   var dlg=document.getElementById("order"), body=document.getElementById("o-body");
   var current=null, sending=false;
@@ -1080,6 +1082,10 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       ismlar:d.bolim==="Nikoh to‘yi"?("Kuyov: "+d.kuyov+" · Kelin: "+d.kelin):d.ismlar,
       kun:d.kun+", "+d.hafta, soat:d.soat+(d.kirish?" (kirish "+d.kirish+")":""),
       oila:d.oila, manzil:d.manzil+(loc?" · "+loc:""), telefon:d.telefon};
+    // Admin sahifasida taklifnomani avtomatik tayyorlash uchun to'liq ma'lumot
+    var TUR={"Nikoh to‘yi":"nikoh","Sunnat to‘yi":"sunnat","Tadbir":"tadbir"}, k=d.kun.split(".");
+    row.malumot=JSON.stringify({tur:TUR[d.bolim]||"nikoh",dizayn:DIZAYN[d.taklifnoma]||"",kuyov:d.kuyov,kelin:d.kelin,ismlar:d.ismlar,
+      sana:k[2]+"-"+k[1]+"-"+k[0],soat:d.soat,kirish:d.kirish,oila:d.oila,manzil:d.manzil,xarita:d.xarita,lat:d.lat,lon:d.lon});
     try{fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}).catch(function(){});}catch(e){}
   }
 

@@ -78,6 +78,25 @@ dd{margin:0;word-break:break-word}
 .guest .ans{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--black);color:var(--gold-light);white-space:nowrap}
 .guest .ans.no{background:var(--cream);color:var(--muted);border:1px solid var(--line)}
 .guest .wish{grid-column:1/-1;font-style:italic;color:var(--ink);font-size:14px;word-break:break-word}
+.tkbox{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px}
+.tklink{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px}
+.tklink a{color:var(--gold-deep);font-weight:600;word-break:break-all}
+.tkok{font-weight:700}
+.tknote{margin:0;color:var(--muted);font-size:13px}
+.tkacts{display:flex;flex-wrap:wrap;gap:8px}
+.tkacts .btn{padding:9px 14px;font-size:13.5px}
+.btn-ghost{background:var(--white);border-color:var(--line);color:var(--ink)}
+.btn-ghost.danger{color:#a3321f}
+.editor{display:grid;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px}
+.editor h3{margin:0;font-family:var(--display);font-size:22px}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.ef{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.ef.full{grid-column:1/-1}
+.ef input,.ef select,.ef textarea{font-size:15px;padding:10px 12px;background:var(--white)}
+.ef textarea{font:inherit;font-size:15px;border-radius:12px;border:1.5px solid var(--line);resize:vertical;width:100%;color:var(--ink)}
+.slug{display:flex;align-items:center;gap:4px;min-width:0}
+.slug span{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+@media (max-width:640px){.egrid{grid-template-columns:1fr}}
 .empty{text-align:center;color:var(--muted);padding:40px;border:1.5px dashed var(--line);border-radius:16px;background:var(--white)}
 </style>
 </head>
@@ -231,8 +250,176 @@ dd{margin:0;word-break:break-word}
       acts.appendChild(st);
 
       item.appendChild(info); item.appendChild(acts);
+      item.appendChild(buildTk(r));
       list.appendChild(item);
     });
+  }
+
+
+  /* ---------- Taklifnoma tayyorlash (buyurtmadan avtomatik) ---------- */
+  var DIZAYNLAR={
+    nikoh:[["oltin-uzuklar","Oltin uzuklar"],["oq-atirgul","Oq atirgul"],["oltin-ark","Oltin ark"]],
+    sunnat:[["oltin-toj","Oltin toj"],["shahzodalar","Shahzodalar"],["milliy-naqsh","Milliy naqsh"]],
+    tadbir:[["oltin-yubiley","Oltin yubiley"],["tugilgan-kun","Tug‘ilgan kun"],["korporativ","Korporativ"]]
+  };
+  var KUYLAR=[["","Standart (turga mos)"],["toylar-muborak","To‘ylar muborak"],["nikoh","Oq tong"],["sunnat","Shodiyona"],["tadbir","Tantana"]];
+  var TUR_NOMI={"Nikoh to‘yi":"nikoh","Sunnat to‘yi":"sunnat","Tadbir":"tadbir"};
+  var drafts={}, openId=null;
+
+  function translit(s){
+    return String(s||"").toLowerCase()
+      .replace(/[‘’ʻʼ'`]/g,"").replace(/sh/g,"sh").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+  }
+  function splitNames(s){return String(s||"").split(/\s*(?:,|\bva\b|&)\s*/).map(function(x){return x.trim()}).filter(Boolean)}
+  function namesOf(tk){return tk.tur==="nikoh"?[tk.kuyov,tk.kelin]:tk.tur==="sunnat"?(tk.bolalar||[]):[tk.nomi]}
+  function joinNames(a){a=a.filter(Boolean);return a.length>1?a.slice(0,-1).join(", ")+" va "+a[a.length-1]:(a[0]||"")}
+  function genMatn(tk){
+    if(tk.tur==="nikoh") return "Hurmatli mehmon! Farzandlarimiz "+joinNames([tk.kuyov,tk.kelin])+"ning nikoh to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz.";
+    if(tk.tur==="sunnat"){var b=tk.bolalar||[];return "Hurmatli mehmon! "+(b.length>1?"O‘g‘illarimiz ":"O‘g‘limiz ")+joinNames(b)+"ning sunnat to‘yi munosabati bilan yoziladigan dasturxonimizga Sizni lutfan taklif etamiz.";}
+    return "Hurmatli mehmon! "+(tk.nomi||"Bayramimiz")+" munosabati bilan o‘tkaziladigan bayramimizga Sizni lutfan taklif etamiz.";
+  }
+  function defaultSlug(tk){var s=translit(namesOf(tk).filter(Boolean).join(" "));return s.length>=3?s:"taklifnoma-"+Date.now().toString(36)}
+
+  // Buyurtmadan boshlang'ich taklifnoma ma'lumoti
+  function draftFrom(r){
+    if(r.tk) return {tk:JSON.parse(JSON.stringify(r.tk)),slug:r.havola,matnAuto:false};
+    var m=r.malumot||{}, tur=m.tur||TUR_NOMI[r.bolim]||"nikoh";
+    if(!r.malumot){ // eski buyurtmalar: ustunlardan taxminan olamiz
+      var km=/(\d{2})\.(\d{2})\.(\d{4})/.exec(r.kun||""), sm=/(\d{2}:\d{2})(?:.*?kirish (\d{2}:\d{2}))?/.exec(r.soat||"");
+      var nm=/Kuyov:\s*(.*?)\s*·\s*Kelin:\s*(.*)$/.exec(r.ismlar||"");
+      m={sana:km?km[3]+"-"+km[2]+"-"+km[1]:"",soat:sm?sm[1]:"",kirish:sm&&sm[2]||"",kuyov:nm?nm[1]:"",kelin:nm?nm[2]:"",ismlar:r.ismlar,oila:r.oila,manzil:String(r.manzil).split(" · ")[0]};
+    }
+    var tk={tur:tur,dizayn:m.dizayn||DIZAYNLAR[tur][0][0],sana:(m.sana||"")+"T"+(m.soat||"18:00"),kirish:m.kirish||"",
+      oila:m.oila||r.oila||"",manzil:{nomi:m.manzil||"",manzil:"",xarita:m.xarita||(m.lat&&m.lon?"https://maps.google.com/?q="+m.lat+","+m.lon:"")},
+      musiqa:"",javob_muddati:"",rasm:""};
+    if(tur==="nikoh"){tk.kuyov=m.kuyov||"";tk.kelin=m.kelin||"";}
+    else if(tur==="sunnat") tk.bolalar=splitNames(m.ismlar);
+    else tk.nomi=m.ismlar||"";
+    tk.matn=genMatn(tk);
+    return {tk:tk,slug:defaultSlug(tk),matnAuto:true};
+  }
+
+  function siteUrl(slug){return location.origin+"/t/"+slug}
+  function previewUrl(tk){
+    var b=btoa(unescape(encodeURIComponent(JSON.stringify(tk)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    return location.origin+"/t/#d="+b;
+  }
+  function finalTk(d){
+    var tk=JSON.parse(JSON.stringify(d.tk)), soat=(tk.sana.split("T")[1]||"");
+    tk.dastur=tk.tur==="nikoh"&&tk.kirish?[{vaqt:soat,nomi:"Mehmonlarni kutib olish"},{vaqt:tk.kirish,nomi:"Kelin-kuyovning kirib kelishi"}]:[];
+    return tk;
+  }
+  function checkTk(d){
+    var tk=d.tk;
+    if(namesOf(tk).filter(function(x){return x&&x.trim().length>=2}).length<(tk.tur==="nikoh"?2:1)) return "Ismlarni to‘ldiring";
+    if(!/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(tk.sana)) return "Sana va soatni to‘g‘ri to‘ldiring (yil to‘liq, masalan 2027)";
+    if(tk.javob_muddati&&!/^20\d{2}-\d{2}-\d{2}$/.test(tk.javob_muddati)) return "Javob muddatini to‘g‘ri yozing (yil to‘liq) yoki bo‘sh qoldiring";
+    if(tk.javob_muddati&&tk.javob_muddati>tk.sana.slice(0,10)) return "Javob muddati to‘y sanasidan oldin bo‘lishi kerak";
+    if(!tk.manzil.nomi) return "To‘yxona nomini yozing";
+    if(tk.manzil.xarita&&!/^https:\/\/\S+$/.test(tk.manzil.xarita)) return "Xarita havolasi https:// bilan boshlansin";
+    if(!/^[a-z0-9-]{3,60}$/.test(d.slug)||d.slug.indexOf("namuna-")===0) return "Havola nomi: faqat kichik lotin harflari, raqam va “-” (3–60 belgi)";
+    return "";
+  }
+
+  function field(label,input,full){var f=el("label","ef"+(full?" full":""));f.appendChild(el("span",null,label));f.appendChild(input);return f}
+  function inp(type,val,on,attrs){var i=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")i.type=type;i.value=val||"";
+    for(var k in (attrs||{})) i.setAttribute(k,attrs[k]); i.addEventListener("input",function(){on(i.value)});return i}
+  function sel(opts,val,on){var s=document.createElement("select");opts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s.appendChild(op)});s.value=val||"";s.addEventListener("change",function(){on(s.value)});return s}
+
+  function buildTk(r){
+    var box=el("div","tkbox");
+    var active=r.tkHolat==="Faol"&&r.havola;
+    if(active&&openId!==r.id){
+      var url=siteUrl(r.havola);
+      var row=el("div","tklink");
+      row.appendChild(el("span","tkok","Taklifnoma tayyor:"));
+      var a=el("a",null,url);a.href=url;a.target="_blank";a.rel="noopener";row.appendChild(a);
+      box.appendChild(row);
+      var acts=el("div","tkacts");
+      var cp=el("button","btn btn-dark","Havolani nusxalash");cp.type="button";
+      cp.addEventListener("click",function(){navigator.clipboard.writeText(url).then(function(){cp.textContent="Nusxa olindi ✓";setTimeout(function(){cp.textContent="Havolani nusxalash"},2000)},function(){prompt("Havolani nusxalang:",url)})});
+      var msg="Assalomu alaykum! Taklifnomangiz tayyor: "+url;
+      var phone=String(r.telefon).replace(/\D/g,"");
+      var wa=el("a","btn btn-gold","WhatsApp’da yuborish");wa.href="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);wa.target="_blank";wa.rel="noopener";
+      var tg=el("a","btn btn-gold","Telegram’da yuborish");tg.href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent("Assalomu alaykum! Taklifnomangiz tayyor.");tg.target="_blank";tg.rel="noopener";
+      var ed=el("button","btn btn-ghost","Tahrirlash");ed.type="button";ed.addEventListener("click",function(){openId=r.id;render()});
+      var off=el("button","btn btn-ghost danger","Havolani o‘chirish");off.type="button";
+      off.addEventListener("click",function(){
+        if(!confirm("Havola o‘chirilsinmi? Mehmonlar taklifnomani ocholmay qoladi.")) return;
+        off.disabled=true;
+        call({action:"unpublish",id:r.id}).then(function(){r.tkHolat="O‘chirilgan";render()}).catch(function(e){off.disabled=false;alert("Xato: "+e.message)});
+      });
+      [cp,wa,tg,ed,off].forEach(function(b){acts.appendChild(b)});
+      box.appendChild(acts);
+      return box;
+    }
+    if(openId!==r.id){
+      var go=el("button","btn btn-gold","Taklifnomani tayyorlash");go.type="button";
+      if(r.tkHolat==="O‘chirilgan") box.appendChild(el("p","tknote","Havola o‘chirilgan. Qayta tayyorlashingiz mumkin."));
+      go.addEventListener("click",function(){openId=r.id;render()});
+      box.appendChild(go);
+      return box;
+    }
+
+    // ----- Muharrir -----
+    var d=drafts[r.id]||(drafts[r.id]=draftFrom(r)), tk=d.tk;
+    var ed2=el("div","editor");
+    ed2.appendChild(el("h3",null,"Taklifnoma ma’lumotlari"));
+    var grid=el("div","egrid");
+    var matnI;
+    function names(){ if(d.matnAuto){tk.matn=genMatn(tk); if(matnI) matnI.value=tk.matn;} }
+    grid.appendChild(field("Dizayn",sel(DIZAYNLAR[tk.tur],tk.dizayn,function(v){tk.dizayn=v})));
+    grid.appendChild(field("Musiqa",sel(KUYLAR,tk.musiqa,function(v){tk.musiqa=v})));
+    if(tk.tur==="nikoh"){
+      grid.appendChild(field("Kuyov ismi",inp("text",tk.kuyov,function(v){tk.kuyov=v;names()},{maxlength:60})));
+      grid.appendChild(field("Kelin ismi",inp("text",tk.kelin,function(v){tk.kelin=v;names()},{maxlength:60})));
+    }else if(tk.tur==="sunnat"){
+      grid.appendChild(field("Bolalar ismi (vergul bilan)",inp("text",(tk.bolalar||[]).join(", "),function(v){tk.bolalar=splitNames(v);names()},{maxlength:120}),true));
+    }else{
+      grid.appendChild(field("Tadbir nomi (katta yoziladi)",inp("text",tk.nomi,function(v){tk.nomi=v;names()},{maxlength:60})));
+      grid.appendChild(field("Sarlavha (ixtiyoriy)",inp("text",tk.sarlavha,function(v){tk.sarlavha=v},{maxlength:60,placeholder:"Masalan: Yubileyga taklif"})));
+    }
+    var dt=tk.sana.split("T");
+    grid.appendChild(field("Sana",inp("date",dt[0],function(v){tk.sana=v+"T"+(tk.sana.split("T")[1]||"")})));
+    grid.appendChild(field("Soat",inp("time",dt[1],function(v){tk.sana=tk.sana.split("T")[0]+"T"+v})));
+    if(tk.tur==="nikoh") grid.appendChild(field("Kelin-kuyov kirish vaqti",inp("time",tk.kirish,function(v){tk.kirish=v})));
+    grid.appendChild(field(tk.tur==="tadbir"?"Tashkilotchi":"Oila ismi",inp("text",tk.oila,function(v){tk.oila=v},{maxlength:120})));
+    grid.appendChild(field("To‘yxona nomi",inp("text",tk.manzil.nomi,function(v){tk.manzil.nomi=v},{maxlength:120})));
+    grid.appendChild(field("To‘liq manzil (ixtiyoriy)",inp("text",tk.manzil.manzil,function(v){tk.manzil.manzil=v},{maxlength:200})));
+    grid.appendChild(field("Xarita havolasi (ixtiyoriy)",inp("url",tk.manzil.xarita,function(v){tk.manzil.xarita=v.trim()},{maxlength:300,placeholder:"https://..."}),true));
+    matnI=inp("textarea",tk.matn,function(v){tk.matn=v;d.matnAuto=false},{maxlength:600,rows:4});
+    grid.appendChild(field("Taklif matni",matnI,true));
+    grid.appendChild(field("Javob muddati (ixtiyoriy)",inp("date",tk.javob_muddati,function(v){tk.javob_muddati=v})));
+    var slugWrap=el("div","slug");
+    slugWrap.appendChild(el("span",null,location.origin.replace(/^https?:\/\//,"")+"/t/"));
+    slugWrap.appendChild(inp("text",d.slug,function(v){d.slug=translit(v)},{maxlength:60,"aria-label":"Havola nomi"}));
+    grid.appendChild(field("Havola",slugWrap));
+    ed2.appendChild(grid);
+
+    var err=el("div","msg err");err.hidden=true;
+    var acts2=el("div","tkacts");
+    var pv=el("button","btn btn-ghost","Oldindan ko‘rish");pv.type="button";
+    pv.addEventListener("click",function(){var e=checkTk(d);if(e&&!/Havola/.test(e)){err.textContent=e;err.hidden=false;return}err.hidden=true;window.open(previewUrl(finalTk(d)),"_blank","noopener")});
+    var ok=el("button","btn btn-gold",r.tkHolat==="Faol"?"Saqlash":"Tasdiqlash va havola yaratish");ok.type="button";
+    ok.addEventListener("click",function(){
+      var e=checkTk(d); if(e){err.textContent=e;err.hidden=false;return;}
+      if(!API){err.textContent="Google Jadval ulanmagan (config.js).";err.hidden=false;return;}
+      err.hidden=true; ok.disabled=true; ok.textContent="Saqlanmoqda…";
+      // Saytdagi namuna fayllari bilan bir xil nom bo'lmasin
+      fetch(location.origin+"/t/data/"+d.slug+".json",{method:"HEAD",cache:"no-store"}).then(function(h){
+        if(h.ok) throw new Error("Bu havola nomi saytda band. Boshqasini tanlang");
+        var tkF=finalTk(d);
+        return call({action:"approve",id:r.id,havola:d.slug,taklifnoma:tkF}).then(function(j){
+          r.tk=tkF; r.havola=j.havola; r.tkHolat="Faol"; delete drafts[r.id]; openId=null; render();
+        });
+      }).catch(function(e2){ok.disabled=false;ok.textContent=r.tkHolat==="Faol"?"Saqlash":"Tasdiqlash va havola yaratish";err.textContent=e2.message;err.hidden=false;});
+    });
+    var cancel=el("button","btn btn-ghost","Bekor qilish");cancel.type="button";
+    cancel.addEventListener("click",function(){delete drafts[r.id];openId=null;render()});
+    [pv,ok,cancel].forEach(function(b){acts2.appendChild(b)});
+    ed2.appendChild(acts2); ed2.appendChild(err);
+    box.appendChild(ed2);
+    return box;
   }
 
   function setStatus(r,holat,btn){
@@ -266,7 +453,7 @@ dd{margin:0;word-break:break-word}
       render();
     });
   });
-  setInterval(function(){if(!$("panel").hidden) render()},60000);
+  setInterval(function(){if(!$("panel").hidden&&!openId) render()},60000);
 
   /* ---------- Mehmonlar javoblari ---------- */
   var activeTab="panel", answers=null;
