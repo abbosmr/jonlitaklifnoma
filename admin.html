@@ -312,7 +312,9 @@ dd{margin:0;word-break:break-word}
   function checkTk(d){
     var tk=d.tk;
     if(namesOf(tk).filter(function(x){return x&&x.trim().length>=2}).length<(tk.tur==="nikoh"?2:1)) return "Ismlarni to‘ldiring";
-    if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(tk.sana)) return "Sana va soatni to‘ldiring";
+    if(!/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(tk.sana)) return "Sana va soatni to‘g‘ri to‘ldiring (yil to‘liq, masalan 2027)";
+    if(tk.javob_muddati&&!/^20\d{2}-\d{2}-\d{2}$/.test(tk.javob_muddati)) return "Javob muddatini to‘g‘ri yozing (yil to‘liq) yoki bo‘sh qoldiring";
+    if(tk.javob_muddati&&tk.javob_muddati>tk.sana.slice(0,10)) return "Javob muddati to‘y sanasidan oldin bo‘lishi kerak";
     if(!tk.manzil.nomi) return "To‘yxona nomini yozing";
     if(tk.manzil.xarita&&!/^https:\/\/\S+$/.test(tk.manzil.xarita)) return "Xarita havolasi https:// bilan boshlansin";
     if(!/^[a-z0-9-]{3,60}$/.test(d.slug)||d.slug.indexOf("namuna-")===0) return "Havola nomi: faqat kichik lotin harflari, raqam va “-” (3–60 belgi)";
