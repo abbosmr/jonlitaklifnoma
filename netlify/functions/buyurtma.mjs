@@ -99,7 +99,16 @@ async function tg(token, method, payload) {
 }
 
 export default async (req, context) => {
-  if (req.method !== "POST") return json(405, { ok: false, xato: "Faqat POST" });
+  if (req.method !== "POST") {
+    // Tekshiruv uchun: brauzerda ochilganda sozlamalar bor-yo'qligini ko'rsatadi (qiymatlarning o'zini emas)
+    const tok = process.env.TELEGRAM_BOT_TOKEN || "", chat = process.env.TELEGRAM_CHAT_ID || "";
+    return json(405, {
+      ok: false, xato: "Faqat POST",
+      funksiya: "ishlayapti",
+      TELEGRAM_BOT_TOKEN: tok ? (/^\d+:[\w-]{30,}$/.test(tok.trim()) ? "bor" : "bor, lekin ko‘rinishi noto‘g‘ri") : "YO‘Q",
+      TELEGRAM_CHAT_ID: chat ? (/^-?\d+$/.test(chat.trim()) ? "bor" : "bor, lekin faqat raqam bo‘lishi kerak") : "YO‘Q",
+    });
+  }
 
   // Boshqa saytlardan yuborilgan so'rovlarni rad etamiz
   const origin = req.headers.get("origin");
@@ -127,7 +136,7 @@ export default async (req, context) => {
   const d = validate(raw);
   if (typeof d === "string") return json(400, { ok: false, xato: d });
 
-  const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim(), chat = (process.env.TELEGRAM_CHAT_ID || "").trim();
   if (!token || !chat) {
     console.error("TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHAT_ID sozlanmagan");
     return json(500, { ok: false, xato: "Server sozlanmagan" });
@@ -145,7 +154,7 @@ export default async (req, context) => {
     }
   } catch (e) {
     console.error(e.message);
-    return json(502, { ok: false, xato: "Telegram'ga yuborib bo‘lmadi" });
+    return json(502, { ok: false, xato: "Telegram'ga yuborib bo‘lmadi", sabab: e.message.replace(/bot\d+:[\w-]+/g, "bot***").slice(0, 120) });
   }
 
   list.push(now); hits.set(ip, list);

@@ -293,6 +293,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 .loc-clear{background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-weight:500}
 .loc-hint{font-size:12.5px;color:var(--muted)}
 .f.bad input[type=url]{border-color:#c0432b}
+.err-code{display:block;margin-top:6px;font-size:12px;opacity:.75;word-break:break-word}
 .progress{display:flex;align-items:center;gap:12px;margin:6px 0 16px;font-size:13px;color:var(--muted)}
 .progress .track{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .progress .fill{height:100%;width:0;background:var(--gold-grad);border-radius:inherit;transition:width .3s ease}
@@ -1037,7 +1038,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       },function(e){
         console.error(e);
         sending=false; send.disabled=false; send.innerHTML=SEND_HTML;
-        showError(err,e&&e.userMessage);
+        showError(err,e&&e.userMessage,e&&(e.code||(e.name==="AbortError"?"vaqt tugadi":"tarmoq")));
       });
     }
 
@@ -1047,11 +1048,12 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     setTimeout(function(){groups[0].inputs[0].focus()},60);
   }
 
-  function showError(box,detail){
+  function showError(box,detail,code){
     var tel=(document.getElementById("phone")||{}).textContent||"+998 93 890 80 70";
     box.textContent="";
     box.appendChild(document.createTextNode((detail?detail+". ":"Buyurtmani yuborib bo‘lmadi. ")+"Iltimos, qayta urinib ko‘ring yoki telefon orqali bog‘laning: "));
     var a=el("a",{href:"tel:"+tel.replace(/[^\d+]/g,""),text:tel}); box.appendChild(a);
+    if(code) box.appendChild(el("small",{cls:"err-code",text:" (xato kodi: "+code+")"}));
     box.classList.add("show");
     box.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
@@ -1066,7 +1068,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
       .finally(function(){clearTimeout(timer)})
       .then(function(r){
         return r.json().catch(function(){return {}}).then(function(j){
-          if(!r.ok||!j.ok){var e=new Error(j.xato||("HTTP "+r.status)); if(r.status===400||r.status===429) e.userMessage=j.xato; throw e;}
+          if(!r.ok||!j.ok){var e=new Error(j.xato||("HTTP "+r.status)); e.code=r.status+(j.sabab?" · "+j.sabab:""); if(r.status===400||r.status===429) e.userMessage=j.xato; throw e;}
         });
       });
   }
