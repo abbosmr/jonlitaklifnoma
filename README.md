@@ -41,6 +41,22 @@ Bot tokeni va chat ID **kodda yo‘q**, ular faqat Netlify sozlamalarida saqlana
 Xato bo‘lsa (masalan, internet yo‘q), mijozga telefon raqamingiz ko‘rsatiladi.
 Buyurtmaning nusxasi Google Jadvalga ham yoziladi (quyida), shuning uchun `admin.html` ham ishlashda davom etadi.
 
+## Telegram va WhatsApp'da chiroyli ko‘rinish
+
+Taklifnoma havolasi (`/t/<havola>`) Telegram, WhatsApp yoki Instagram'ga tashlanganda
+ismlar, sana va to‘yxona yozilgan rasm hamda sarlavha chiqadi. Hech narsa sozlash shart emas —
+namunalar uchun ham, admin sahifasida tasdiqlangan taklifnomalar uchun ham avtomatik ishlaydi.
+
+- `netlify/functions/sahifa.mjs` — tarmoqlar havolani ochganda sahifaga sarlavha, izoh va rasmni qo‘yadi.
+- `netlify/functions/og.mjs` — 1200×630 rasmni chizadi (`/og/<havola>.png`), dizaynga mos rangda.
+- `netlify/lib/taklifnoma.mjs` — ikkalasi uchun umumiy kod.
+- `og-assets/` — rasm uchun shriftlar (Great Vibes, Cormorant Garamond, Montserrat — SIL Open Font
+  License) va rasm chizuvchi `resvg.wasm`.
+- `og.png` — bosh sahifa havolasi uchun rasm.
+
+Telegram ko‘rinishni bir marta saqlab qo‘yadi. Taklifnoma tahrirlansa, rasm havolasi o‘zgaradi;
+eski xabardagi ko‘rinishni yangilash uchun Telegram'da **@WebpageBot** ga havolani yuboring.
+
 ## Buyurtmalar qayerga tushadi?
 
 Mijoz “Yuborish” tugmasini bosganda ma’lumotlar **sizning shaxsiy Google Jadvalingizga**

@@ -1,0 +1,4 @@
+# Netlify sozlamasi: funksiyalar bilan birga yuklanadigan sayt fayllari.
+# (Telegram/WhatsApp rasmi va taklifnoma sahifasi ularni diskdan o'qiydi.)
+[functions]
+  included_files = ["t/index.html", "t/data/*.json", "config.js", "og-assets/*"]
