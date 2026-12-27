@@ -12,7 +12,34 @@ const USLUB = {
 };
 const STANDART_DIZAYN = { nikoh: "oltin-uzuklar", sunnat: "oltin-toj", tadbir: "oltin-yubiley" };
 
+import { readFile } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
 export const SLUG_RE = /^[a-z0-9-]{1,60}$/;
+
+// Sayt fayllari funksiya bilan birga yuklanadi (netlify.toml → included_files).
+// Ularni diskdan o'qiymiz; topilmasa — saytning o'zidan so'raymiz.
+const ROOTS = (() => {
+  const r = [process.env.LAMBDA_TASK_ROOT, process.cwd()];
+  try {
+    let d = dirname(fileURLToPath(import.meta.url));
+    for (let i = 0; i < 5; i++) { r.push(d); d = dirname(d); }
+  } catch {}
+  return [...new Set(r.filter(Boolean))];
+})();
+
+/** Sayt faylini o'qiydi (masalan "t/data/jasur-madina.json"). Topilmasa null. */
+export async function readSite(origin, rel) {
+  for (const root of ROOTS) {
+    try { return await readFile(join(root, rel)); } catch {}
+  }
+  try {
+    const r = await fetch(`${origin}/${rel}`);
+    if (r.ok) return Buffer.from(await r.arrayBuffer());
+  } catch {}
+  return null;
+}
 
 // Ijtimoiy tarmoq botlari (havola ko'rinishini tayyorlovchilar)
 export const isPreviewBot = (ua = "") =>
@@ -21,12 +48,10 @@ export const isPreviewBot = (ua = "") =>
 /** Taklifnoma ma'lumotini topadi: avval saytdagi fayl, keyin admin tasdiqlagani (Google Jadval). */
 export async function loadInvitation(origin, slug) {
   if (!SLUG_RE.test(slug)) return null;
+  const file = await readSite(origin, `t/data/${slug}.json`);
+  if (file) { try { return JSON.parse(file.toString("utf8")); } catch {} }
   try {
-    const r = await fetch(`${origin}/t/data/${slug}.json`);
-    if (r.ok) return await r.json();
-  } catch {}
-  try {
-    const cfg = await (await fetch(`${origin}/config.js`)).text();
+    const cfg = String((await readSite(origin, "config.js")) || "");
     const api = (cfg.match(/TAKLIFNOMA_API\s*=\s*["']([^"']+)["']/) || [])[1];
     if (!api) return null;
     const j = await (await fetch(`${api}?t=${encodeURIComponent(slug)}`, { redirect: "follow" })).json();

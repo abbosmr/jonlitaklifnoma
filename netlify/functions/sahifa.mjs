@@ -1,15 +1,15 @@
 // Taklifnoma sahifasi: /t/<havola>
 // Telegram, WhatsApp, Instagram kabi tarmoqlar havolani ochganda sahifaga shu taklifnomaning
 // sarlavhasi, izohi va rasmi (Open Graph) qo'yiladi. Oddiy mehmonlar sahifani avvalgidek oladi.
-import { loadInvitation, describe, injectMeta, isPreviewBot, versionOf, SLUG_RE } from "../lib/taklifnoma.mjs";
+import { loadInvitation, describe, injectMeta, isPreviewBot, versionOf, readSite, SLUG_RE } from "../lib/taklifnoma.mjs";
 
 export default async (req, context) => {
   const url = new URL(req.url);
   const slug = String(context?.params?.slug || "").toLowerCase();
 
-  const tpl = await fetch(`${url.origin}/t/index.html`);
-  if (!tpl.ok) return new Response("Xato", { status: 502 });
-  let html = await tpl.text();
+  const tpl = await readSite(url.origin, "t/index.html");
+  if (!tpl) return new Response("Sahifani yuklab bo‘lmadi. Birozdan so‘ng qayta oching.", { status: 503 });
+  let html = tpl.toString("utf8");
 
   if (SLUG_RE.test(slug) && isPreviewBot(req.headers.get("user-agent") || "")) {
     try {

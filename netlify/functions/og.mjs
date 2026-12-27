@@ -2,24 +2,26 @@
 // Ismlar, sana va manzil yozilgan rasm har bir taklifnoma uchun avtomatik chiziladi.
 import satori from "satori";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
-import { loadInvitation, describe, ogTree, FONT_FILES, SLUG_RE } from "../lib/taklifnoma.mjs";
+import { loadInvitation, describe, ogTree, readSite, FONT_FILES, SLUG_RE } from "../lib/taklifnoma.mjs";
 
 let wasmReady = null, fontsCache = null;
 
-// Shriftlar va rasm chizuvchi (wasm) saytning o'zidan (/og-assets/) yuklanadi
+const need = async (origin, rel) => {
+  const b = await readSite(origin, rel);
+  if (!b) throw new Error(`${rel} topilmadi`);
+  return b;
+};
+
+// Shriftlar va rasm chizuvchi (wasm) og-assets/ papkasidan
 async function setup(origin) {
   if (!wasmReady) {
-    wasmReady = fetch(`${origin}/og-assets/resvg.wasm`)
-      .then((r) => { if (!r.ok) throw new Error("resvg.wasm topilmadi"); return r.arrayBuffer(); })
+    wasmReady = need(origin, "og-assets/resvg.wasm")
       .then((buf) => initWasm(buf))
       .catch((e) => { wasmReady = null; throw e; });
   }
   if (!fontsCache) {
     fontsCache = Promise.all(FONT_FILES.map(([name, file, weight, style]) =>
-      fetch(`${origin}/og-assets/${file}`).then((r) => {
-        if (!r.ok) throw new Error(`${file} topilmadi`);
-        return r.arrayBuffer();
-      }).then((data) => ({ name, data, weight, style }))
+      need(origin, `og-assets/${file}`).then((data) => ({ name, data, weight, style }))
     )).catch((e) => { fontsCache = null; throw e; });
   }
   const [, fonts] = await Promise.all([wasmReady, fontsCache]);
