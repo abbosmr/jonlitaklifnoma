@@ -82,7 +82,7 @@ dd{margin:0;word-break:break-word}
 .tklink{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px}
 .tklink a{color:var(--gold-deep);font-weight:600;word-break:break-all}
 .tkok{font-weight:700}
-.tknote{margin:0;color:var(--muted);font-size:13px}
+.tknote{margin:0;color:var(--muted);font-size:13px}\n.tknote.bad{color:#a3321f}
 .tkacts{display:flex;flex-wrap:wrap;gap:8px}
 .tkacts .btn{padding:9px 14px;font-size:13.5px}
 .btn-ghost{background:var(--white);border-color:var(--line);color:var(--ink)}
@@ -304,6 +304,20 @@ dd{margin:0;word-break:break-word}
     var b=btoa(unescape(encodeURIComponent(JSON.stringify(tk)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     return location.origin+"/t/#d="+b;
   }
+  // netlify/lib/taklifnoma.mjs dagi versionOf bilan bir xil: Telegram rasmi havolasidagi ?v=
+  function versionOf(D){var s=JSON.stringify(D),h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+  // Tasdiqlangach rasm va ma'lumotni oldindan tayyorlaymiz: Telegram birinchi ochganda tez javob oladi
+  function warmUp(r){
+    r.ogHolat="tayyorlanmoqda"; render();
+    var img=location.origin+"/og/"+r.havola+".png?v="+versionOf(r.tk);
+    var t=setTimeout(function(){fin(false)},30000), done=false;
+    function fin(ok){if(done)return;done=true;clearTimeout(t);r.ogHolat=ok?"tayyor":"xato";if(!openId)render();}
+    fetch(img,{cache:"no-store"}).then(function(res){
+      var ok=res.ok&&/image\/png/.test(res.headers.get("content-type")||"");
+      fetch(location.origin+"/og/"+r.havola+".png",{cache:"no-store"}).catch(function(){});
+      fin(ok);
+    },function(){fin(false)});
+  }
   function finalTk(d){
     var tk=JSON.parse(JSON.stringify(d.tk)), soat=(tk.sana.split("T")[1]||"");
     tk.dastur=tk.tur==="nikoh"&&tk.kirish?[{vaqt:soat,nomi:"Mehmonlarni kutib olish"},{vaqt:tk.kirish,nomi:"Kelin-kuyovning kirib kelishi"}]:[];
@@ -335,6 +349,10 @@ dd{margin:0;word-break:break-word}
       row.appendChild(el("span","tkok","Taklifnoma tayyor:"));
       var a=el("a",null,url);a.href=url;a.target="_blank";a.rel="noopener";row.appendChild(a);
       box.appendChild(row);
+      if(r.ogHolat) box.appendChild(el("p","tknote"+(r.ogHolat==="xato"?" bad":""),
+        r.ogHolat==="tayyorlanmoqda"?"Telegram va WhatsApp uchun rasm tayyorlanmoqda…":
+        r.ogHolat==="tayyor"?"Telegram va WhatsApp uchun rasm tayyor ✓":
+        "Rasmni oldindan tayyorlab bo‘lmadi. Havola baribir ishlaydi; Telegram'da ko‘rinish chiqmasa, havolani @WebpageBot ga yuboring."));
       var acts=el("div","tkacts");
       var cp=el("button","btn btn-dark","Havolani nusxalash");cp.type="button";
       cp.addEventListener("click",function(){navigator.clipboard.writeText(url).then(function(){cp.textContent="Nusxa olindi ✓";setTimeout(function(){cp.textContent="Havolani nusxalash"},2000)},function(){prompt("Havolani nusxalang:",url)})});
@@ -410,7 +428,7 @@ dd{margin:0;word-break:break-word}
         if(h.ok) throw new Error("Bu havola nomi saytda band. Boshqasini tanlang");
         var tkF=finalTk(d);
         return call({action:"approve",id:r.id,havola:d.slug,taklifnoma:tkF}).then(function(j){
-          r.tk=tkF; r.havola=j.havola; r.tkHolat="Faol"; delete drafts[r.id]; openId=null; render();
+          r.tk=tkF; r.havola=j.havola; r.tkHolat="Faol"; delete drafts[r.id]; openId=null; render(); warmUp(r);
         });
       }).catch(function(e2){ok.disabled=false;ok.textContent=r.tkHolat==="Faol"?"Saqlash":"Tasdiqlash va havola yaratish";err.textContent=e2.message;err.hidden=false;});
     });
