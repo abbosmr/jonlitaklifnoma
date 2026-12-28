@@ -4,11 +4,17 @@
 // Bot tokeni va chat ID faqat Netlify muhit o'zgaruvchilaridan olinadi:
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 // (Netlify: Site configuration → Environment variables). Kodda saqlanmaydi.
+//
+// Buyurtma Telegram'ga yuborilishidan oldin Supabase'dagi «buyurtmalar» jadvaliga ham yoziladi.
+// Manzil va kalit ham faqat muhit o'zgaruvchilaridan: SUPABASE_URL, SUPABASE_SECRET_KEY.
+// Bazaga yozib bo'lmasa ham Telegram xabari baribir ketadi — xato faqat logga yoziladi.
+// Jadvalni yaratish uchun SQL: supabase/buyurtmalar.sql
 
 const MAX_BODY = 6000;            // so'rov hajmi chegarasi (bayt)
 const MIN_FILL_MS = 4000;         // formani 4 soniyadan tez to'ldirish — bot belgisi
 const RATE_LIMIT = 5;             // bitta IP dan...
 const RATE_WINDOW_MS = 10 * 60e3; // ...10 daqiqada 5 tadan ortiq buyurtma qabul qilinmaydi
+const DB_TIMEOUT_MS = 6000;       // baza javob bermasa, Telegram'ni kutib qoldirmaymiz
 
 // Maydonlar: [majburiymi, eng ko'p uzunlik]
 const FIELDS = {
@@ -63,6 +69,8 @@ function validate(raw) {
   if (!/^998\d{9}$/.test(d.telefon.replace(/\D/g, ""))) return "Telefon raqam noto‘g‘ri";
   if (d.xarita && !/^https:\/\/\S+$/i.test(d.xarita)) return "Xarita havolasi noto‘g‘ri";
   const lat = Number(d.lat), lon = Number(d.lon);
+  if (raw.rozilik !== true) return "Ma’lumotlardan foydalanishga rozilik belgisini qo‘ying";
+  d.rozilik = true;
   d.coords = d.lat && d.lon && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
   return d;
 }
@@ -83,8 +91,42 @@ function message(d) {
   L.push(`📍 Manzil: ${esc(d.manzil)}`);
   if (d.xarita) L.push(`🗺 Xarita: ${esc(d.xarita)}`);
   if (d.coords) L.push(`🧭 Joylashuv: https://maps.google.com/?q=${d.coords.lat},${d.coords.lon}`);
-  L.push(`📞 Telefon: <b>${esc(d.telefon)}</b>`, "", "⏱ 30 daqiqa ichida bog‘laning.");
+  L.push(`📞 Telefon: <b>${esc(d.telefon)}</b>`);
+  L.push("✅ Ma’lumotlardan foydalanishga rozilik berilgan", "", "⏱ 30 daqiqa ichida bog‘laning.");
   return L.join("\n");
+}
+
+// Supabase'ga yozish (PostgREST orqali, qo'shimcha kutubxonasiz).
+// Xato bo'lsa — faqat logga yoziladi, buyurtma to'xtamaydi.
+async function saveToDb(d) {
+  const base = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const key = (process.env.SUPABASE_SECRET_KEY || "").trim();
+  if (!base || !key) { console.error("Supabase: SUPABASE_URL yoki SUPABASE_SECRET_KEY sozlanmagan — bazaga yozilmadi"); return; }
+  const row = {
+    ism: d.bolim === "Nikoh to‘yi" ? `${d.kuyov} va ${d.kelin}` : d.ismlar,
+    oila: d.oila,
+    telefon: d.telefon,
+    bolim: d.bolim,
+    taklifnoma: d.taklifnoma,
+    tafsilot: {
+      kuyov: d.kuyov || null, kelin: d.kelin || null, ismlar: d.ismlar || null,
+      sana: d.kun, hafta: d.hafta, soat: d.soat, kirish: d.kirish || null,
+      manzil: d.manzil, xarita: d.xarita || null,
+      lat: d.coords ? d.coords.lat : null, lon: d.coords ? d.coords.lon : null,
+    },
+    rozilik: d.rozilik,
+  };
+  try {
+    const r = await fetch(`${base}/rest/v1/buyurtmalar`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+      signal: AbortSignal.timeout(DB_TIMEOUT_MS),
+    });
+    if (!r.ok) console.error(`Supabase: ${r.status} ${(await r.text().catch(() => "")).slice(0, 300)}`);
+  } catch (e) {
+    console.error(`Supabase: ${e.name === "TimeoutError" ? "javob kelmadi" : e.message}`);
+  }
 }
 
 async function tg(token, method, payload) {
@@ -107,6 +149,8 @@ export default async (req, context) => {
       funksiya: "ishlayapti",
       TELEGRAM_BOT_TOKEN: tok ? (/^\d+:[\w-]{30,}$/.test(tok.trim()) ? "bor" : "bor, lekin ko‘rinishi noto‘g‘ri") : "YO‘Q",
       TELEGRAM_CHAT_ID: chat ? (/^-?\d+$/.test(chat.trim()) ? "bor" : "bor, lekin faqat raqam bo‘lishi kerak") : "YO‘Q",
+      SUPABASE_URL: (process.env.SUPABASE_URL || "").trim() ? "bor" : "YO‘Q",
+      SUPABASE_SECRET_KEY: (process.env.SUPABASE_SECRET_KEY || "").trim() ? "bor" : "YO‘Q",
     });
   }
 
@@ -141,6 +185,9 @@ export default async (req, context) => {
     console.error("TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHAT_ID sozlanmagan");
     return json(500, { ok: false, xato: "Server sozlanmagan" });
   }
+
+  // Avval bazaga yozamiz (xato bo'lsa ham davom etamiz)
+  await saveToDb(d);
 
   try {
     const sent = await tg(token, "sendMessage", {

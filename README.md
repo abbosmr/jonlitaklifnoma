@@ -10,6 +10,8 @@ Sayt fayllari:
 | `google-apps-script.gs` | Google Jadvalga qo‘yiladigan kod (buyurtmalarni saqlaydi) |
 | `t/index.html` | Mehmonlarga yuboriladigan taklifnoma sahifasi (shablon) |
 | `t/data/*.json` | Har bir mijozning taklifnoma ma’lumotlari |
+| `privacy.html` | Maxfiylik siyosati sahifasi |
+| `supabase/buyurtmalar.sql` | Supabase'da buyurtmalar jadvalini yaratuvchi SQL |
 | `_redirects` | Netlify uchun: `/t/jasur-madina` ko‘rinishidagi chiroyli havolalar |
 
 ## Buyurtmalar Telegram'ga keladi
@@ -30,6 +32,33 @@ Bot tokeni va chat ID **kodda yo‘q**, ular faqat Netlify sozlamalarida saqlana
    - `TELEGRAM_CHAT_ID` = 3-qadamdagi ID
 5. **Deploys → Trigger deploy → Deploy site** — o‘zgaruvchilar shundan keyin kuchga kiradi.
 6. Saytdan sinov buyurtma yuboring — Telegram'ga xabar kelishi kerak.
+
+## Buyurtmalar Supabase bazasiga ham yoziladi
+
+Buyurtma Telegram'ga yuborilishidan oldin Supabase'dagi `buyurtmalar` jadvaliga yoziladi:
+ism, oila, telefon, bo‘lim, taklifnoma, tafsilot (sana, soat, manzil, xarita) va rozilik.
+Bazaga yozib bo‘lmasa ham Telegram xabari baribir keladi — xato faqat Netlify logiga yoziladi
+(**Logs → Functions → buyurtma**, `Supabase:` bilan boshlanadigan qatorlar).
+
+### Sozlash (bir marta)
+
+1. **supabase.com** → loyihangiz → **SQL Editor** → `supabase/buyurtmalar.sql` faylidagi kodni qo‘yib **Run** bosing.
+2. **Project Settings → API Keys** dan oling:
+   - loyiha manzili (`https://....supabase.co`);
+   - **secret** kalit (`sb_secret_...`). Uni hech kimga bermang va kodga yozmang.
+3. **app.netlify.com** → **Site configuration → Environment variables** ga qo‘shing:
+   - `SUPABASE_URL` = loyiha manzili
+   - `SUPABASE_SECRET_KEY` = secret kalit
+4. **Deploys → Trigger deploy → Deploy site**.
+5. Tekshirish: brauzerda `/.netlify/functions/buyurtma` ni oching — `SUPABASE_URL` va `SUPABASE_SECRET_KEY` yonida “bor” yozilishi kerak.
+   Keyin sinov buyurtma yuboring va Supabase'da **Table Editor → buyurtmalar** ni oching.
+
+## Rozilik va maxfiylik siyosati
+
+Buyurtma oynasida “Ma’lumotlarim buyurtmani bajarish uchun ishlatilishiga roziman” belgisi majburiy:
+qo‘yilmasa “Yuborish” tugmasi chiqmaydi, server ham bunday buyurtmani qabul qilmaydi.
+Yonidagi havola `privacy.html` sahifasini ochadi (u saytning pastki qismida ham bor).
+Saqlash muddati yoki aloqa ma’lumotlari o‘zgarsa, `privacy.html` ni yangilang.
 
 ### Spamdan himoya
 
