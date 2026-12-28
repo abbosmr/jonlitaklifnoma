@@ -53,6 +53,11 @@ Bazaga yozib bo‘lmasa ham Telegram xabari baribir keladi — xato faqat Netlif
 5. Tekshirish: brauzerda `/.netlify/functions/buyurtma` ni oching — `SUPABASE_URL` va `SUPABASE_SECRET_KEY` yonida “bor” yozilishi kerak.
    Keyin sinov buyurtma yuboring va Supabase'da **Table Editor → buyurtmalar** ni oching.
 
+Logda ko‘rinishi mumkin bo‘lgan xatolar:
+- `Supabase: 400 ... PGRST204` — jadvalda kerakli ustun yo‘q (jadval boshqa SQL bilan yaratilgan). `supabase/buyurtmalar.sql` bilan qayta yarating.
+- `Supabase: 401 ... 42501` — jadvalga ruxsat yo‘q. SQL fayldagi `grant ...` qatorini ishga tushiring;
+  yordam bermasa, `SUPABASE_SECRET_KEY` `sb_secret_` bilan boshlanishini tekshiring.
+
 ## Rozilik va maxfiylik siyosati
 
 Buyurtma oynasida “Ma’lumotlarim buyurtmani bajarish uchun ishlatilishiga roziman” belgisi majburiy:

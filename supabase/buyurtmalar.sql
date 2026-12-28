@@ -16,3 +16,7 @@ create table if not exists public.buyurtmalar (
 -- Jadvalni faqat server (maxfiy kalit) o'qiy oladi va yoza oladi.
 -- RLS yoqilgan va hech qanday ruxsat (policy) yo'q — ochiq kalit bilan hech kim ko'ra olmaydi.
 alter table public.buyurtmalar enable row level security;
+
+-- Supabase yangi jadvallarga server kaliti uchun ruxsatni o'zi bermaydi — beramiz.
+-- (Bu qator bo'lmasa, Netlify logida «Supabase: 401 ... 42501» xatosi chiqadi.)
+grant select, insert, update, delete on table public.buyurtmalar to service_role;
