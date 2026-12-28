@@ -124,9 +124,36 @@ async function saveToDb(d) {
       signal: AbortSignal.timeout(DB_TIMEOUT_MS),
     });
     if (!r.ok) console.error(`Supabase: ${r.status} ${(await r.text().catch(() => "")).slice(0, 300)}`);
+    else console.log(`Supabase: yozildi (${r.status})`);
   } catch (e) {
     console.error(`Supabase: ${e.name === "TimeoutError" ? "javob kelmadi" : e.message}`);
   }
+}
+
+// Brauzerda funksiya manzili ochilganda: Supabase sozlamasini tekshirish (kalitning o'zi ko'rsatilmaydi)
+async function dbStatus() {
+  const base = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const key = (process.env.SUPABASE_SECRET_KEY || "").trim();
+  const out = {
+    SUPABASE_URL: base ? "bor" : "YO‘Q",
+    SUPABASE_SECRET_KEY: !key ? "YO‘Q"
+      : key.startsWith("sb_secret_") ? "bor (secret — to‘g‘ri)"
+      : key.startsWith("sb_publishable_") ? "NOTO‘G‘RI: bu publishable (ochiq) kalit, secret kalit kerak"
+      : key.startsWith("eyJ") ? "bor (eski JWT kalit — service_role bo‘lishi kerak)"
+      : "bor, lekin ko‘rinishi notanish",
+  };
+  if (!base || !key) return out;
+  try { out.SUPABASE_LOYIHA = new URL(base).host; } catch { out.SUPABASE_LOYIHA = "manzil noto‘g‘ri"; return out; }
+  try {
+    const r = await fetch(`${base}/rest/v1/buyurtmalar?select=id&limit=1`, {
+      headers: { apikey: key }, signal: AbortSignal.timeout(DB_TIMEOUT_MS),
+    });
+    const t = await r.text().catch(() => "");
+    out.SUPABASE_JADVAL = r.ok ? "ulanish ishlayapti" : `xato ${r.status}: ${t.slice(0, 200)}`;
+  } catch (e) {
+    out.SUPABASE_JADVAL = `ulanib bo‘lmadi: ${e.name === "TimeoutError" ? "javob kelmadi" : e.message}`;
+  }
+  return out;
 }
 
 async function tg(token, method, payload) {
@@ -149,8 +176,7 @@ export default async (req, context) => {
       funksiya: "ishlayapti",
       TELEGRAM_BOT_TOKEN: tok ? (/^\d+:[\w-]{30,}$/.test(tok.trim()) ? "bor" : "bor, lekin ko‘rinishi noto‘g‘ri") : "YO‘Q",
       TELEGRAM_CHAT_ID: chat ? (/^-?\d+$/.test(chat.trim()) ? "bor" : "bor, lekin faqat raqam bo‘lishi kerak") : "YO‘Q",
-      SUPABASE_URL: (process.env.SUPABASE_URL || "").trim() ? "bor" : "YO‘Q",
-      SUPABASE_SECRET_KEY: (process.env.SUPABASE_SECRET_KEY || "").trim() ? "bor" : "YO‘Q",
+      ...(await dbStatus()),
     });
   }
 
