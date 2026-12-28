@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maxfiylik siyosati — Onlayn Taklifnoma</title>
+<meta name="description" content="Onlayn Taklifnoma qanday ma’lumotlarni yig‘adi, nima uchun ishlatadi, qancha saqlaydi va ularni qanday o‘chirish mumkin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --white:#ffffff;
+  --cream:#fbf8f1;
+  --black:#0d0c0a;
+  --ink:#1b1913;
+  --muted:#5f5849;
+  --line:#e9dfc8;
+  --gold:#c6a052;
+  --gold-deep:#8f6c22;
+  --gold-light:#ecd59a;
+  --gold-grad:linear-gradient(135deg,#8f6c22 0%,#c6a052 30%,#f1dc9c 50%,#c6a052 70%,#8f6c22 100%);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+a{color:var(--gold-deep);font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+header{position:relative;background:var(--black);color:var(--white)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-grad)}
+.wrap{width:min(760px,100% - 40px);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{font-family:var(--display);font-size:24px;font-weight:600;color:var(--white);text-decoration:none}
+.back{color:var(--gold-light);font-size:14px;text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,52px);line-height:1.1;margin:0 0 8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep)}
+main{padding:44px 0 64px}
+.lead{color:var(--muted);margin:0 0 28px}
+section{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:16px}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:4px}
+li::marker{color:var(--gold)}
+footer{background:var(--black);color:rgba(255,255,255,.75);padding:22px 0;font-size:14px}
+footer a{color:var(--gold-light);font-weight:500}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/">Onlayn Taklifnoma</a>
+    <a class="back" href="/">← Bosh sahifa</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Hujjat</div>
+  <h1>Maxfiylik siyosati</h1>
+  <p class="lead">Bu sahifada saytimiz qanday ma’lumotlarni olishi, ularni nima uchun ishlatishi, qancha saqlashi va ularni qanday o‘chirishingiz mumkinligi yozilgan. Oxirgi yangilanish: 2026-yil 28-dekabr.</p>
+
+  <section>
+    <h2>Qanday ma’lumot yig‘iladi</h2>
+    <p><b>Buyurtma berganingizda</b> (“Yaratish” oynasi):</p>
+    <ul>
+      <li>tanlangan bo‘lim va taklifnoma dizayni;</li>
+      <li>kelin-kuyov, bolalar ismi yoki tadbir nomi;</li>
+      <li>oila yoki tashkilotchi nomi;</li>
+      <li>tadbir sanasi, soati va manzili, xarita havolasi yoki joylashuv (agar qo‘shsangiz);</li>
+      <li>bog‘lanish uchun telefon raqamingiz;</li>
+      <li>rozilik belgisini qo‘yganingiz va buyurtma vaqti.</li>
+    </ul>
+    <p><b>Mehmon taklifnomaga javob berganida:</b> mehmon ismi, keladimi-yo‘qmi, necha kishi kelishi va tabrik matni (agar yozsa).</p>
+    <p><b>Texnik ma’lumot:</b> spamdan himoya uchun so‘rov yuborilgan IP manzil qisqa vaqt (10 daqiqagacha) server xotirasida turadi va hech qayerga yozilmaydi. Mehmon javobi qayta so‘ralmasligi uchun uning brauzerida (localStorage) eslab qolinadi.</p>
+    <p>Biz pasport ma’lumotlari, bank kartasi raqami yoki parol so‘ramaymiz.</p>
+  </section>
+
+  <section>
+    <h2>Nima uchun ishlatiladi</h2>
+    <ul>
+      <li>buyurtmangizni bajarish: taklifnomani tayyorlash va unga ismlar, sana, manzilni yozish;</li>
+      <li>buyurtma bo‘yicha siz bilan telefon yoki Telegram orqali bog‘lanish;</li>
+      <li>mehmonlar javobini taklifnoma egasiga ko‘rsatish;</li>
+      <li>saytni spam va suiiste’moldan himoya qilish.</li>
+    </ul>
+    <p>Ma’lumotlaringiz reklama uchun ishlatilmaydi, sotilmaydi va boshqalarga berilmaydi.</p>
+  </section>
+
+  <section>
+    <h2>Qayerda saqlanadi</h2>
+    <p>Buyurtmalar quyidagi xizmatlar orqali o‘tadi va saqlanadi. Ularga faqat sayt egasi kira oladi:</p>
+    <ul>
+      <li><b>Supabase</b>: buyurtmalar bazasi;</li>
+      <li><b>Telegram</b>: yangi buyurtma haqida sayt egasiga keladigan xabar;</li>
+      <li><b>Google Jadval</b>: buyurtmalar va mehmonlar javobining nusxasi (admin sahifasi uchun);</li>
+      <li><b>Netlify</b>: sayt joylashgan server.</li>
+    </ul>
+    <p>Taklifnoma tayyor bo‘lgach, undagi ismlar, sana va manzil havolani olgan har bir kishiga ko‘rinadi. Havolani kimga yuborishni o‘zingiz hal qilasiz.</p>
+  </section>
+
+  <section>
+    <h2>Qancha saqlanadi</h2>
+    <ul>
+      <li>buyurtma ma’lumotlari va taklifnoma sahifasi: tadbirdan keyin <b>12 oy</b>, so‘ng o‘chiriladi;</li>
+      <li>mehmonlar javobi: taklifnoma bilan birga o‘chiriladi;</li>
+      <li>IP manzil: 10 daqiqagacha, faqat server xotirasida.</li>
+    </ul>
+    <p>Siz so‘rasangiz, ma’lumotlar bu muddatdan oldin ham o‘chiriladi.</p>
+  </section>
+
+  <section>
+    <h2>O‘chirishni qanday so‘rash mumkin</h2>
+    <p>Ma’lumotlaringizni ko‘rish, tuzatish yoki butunlay o‘chirishni so‘rash uchun bizga yozing:</p>
+    <ul>
+      <li>Telegram: <a href="https://t.me/abbosmr" target="_blank" rel="noopener">@abbosmr</a></li>
+      <li>Telefon: <a href="tel:+998938908070">+998 93 890 80 70</a></li>
+    </ul>
+    <p>Xabarda buyurtma bergan telefon raqamingizni va taklifnoma nomini yoki havolasini yozing. So‘rovingizni <b>3 ish kuni</b> ichida bajaramiz va bu haqda sizga xabar beramiz. Taklifnoma havolasi ham o‘chiriladi va boshqa ochilmaydi.</p>
+  </section>
+
+  <section>
+    <h2>O‘zgarishlar</h2>
+    <p>Bu siyosat o‘zgarsa, yangi matn shu sahifada chiqadi va yuqoridagi sana yangilanadi.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 “Onlayn Taklifnoma” · <a href="/">Bosh sahifa</a></div>
+</footer>
+
+</body>
+</html>

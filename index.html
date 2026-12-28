@@ -302,6 +302,10 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 .loc-clear{background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-weight:500}
 .loc-hint{font-size:12.5px;color:var(--muted)}
 .f.bad input[type=url]{border-color:#c0432b}
+.f.consent{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;margin-top:4px}
+.f.consent input{width:20px;height:20px;min-height:0;padding:0;margin:1px 0 0;flex:none;accent-color:var(--gold-deep);cursor:pointer}
+.f.consent label{font-weight:500;cursor:pointer}
+.f.consent a{color:var(--gold-deep);font-weight:600;white-space:nowrap}
 .err-code{display:block;margin-top:6px;font-size:12px;opacity:.75;word-break:break-word}
 .progress{display:flex;align-items:center;gap:12px;margin:6px 0 16px;font-size:13px;color:var(--muted)}
 .progress .track{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
@@ -739,6 +743,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
 <footer>
   <div class="wrap foot">
     <span>© 2026 “Onlayn Taklifnoma”. Bayramingiz go‘zal boshlansin!</span>
+    <a href="privacy.html">Maxfiylik siyosati</a>
     <a href="#top">Yuqoriga ↑</a>
   </div>
 </footer>
@@ -897,6 +902,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
   function valid(input){
     var v=input.value.trim();
     if(v.length>(+input.maxLength>0?+input.maxLength:500)) return false;
+    if(input.type==="checkbox") return input.checked;
     if(input.type==="tel") return v.replace(/\D/g,"").length===12;
     if(input.type==="date") return /^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=todayISO();
     if(input.type==="time") return /^\d{2}:\d{2}/.test(v);
@@ -978,6 +984,16 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
     function syncWeek(){if(weekI) weekI.value=weekday(dateI.value);}
     dateI.addEventListener("input",syncWeek); dateI.addEventListener("change",syncWeek);
 
+    // Majburiy rozilik belgisi: qo'yilmasa "Yuborish" ochilmaydi
+    var consent=el("input",{type:"checkbox",id:"f-rozilik",name:"rozilik",required:""});
+    var consentWrap=el("div",{cls:"f consent"},[
+      consent,
+      el("label",{"for":"f-rozilik",text:"Ma’lumotlarim buyurtmani bajarish uchun ishlatilishiga roziman"}),
+      el("a",{href:"privacy.html",target:"_blank",rel:"noopener",text:"Maxfiylik siyosati"})
+    ]);
+    form.appendChild(consentWrap);
+    groups.push({wrap:consentWrap,inputs:[consent]});
+
     // botlar uchun yashirin maydon
     var hp=el("div",{cls:"hp","aria-hidden":"true"},[el("input",{name:"website",tabindex:"-1",autocomplete:"off"})]);
     form.appendChild(hp);
@@ -1038,6 +1054,7 @@ dialog.order[open]{display:flex;flex-direction:column;animation:pop .25s ease}
         manzil:v.manzil,
         xarita:v.xarita||"", lat:v.lat||"", lon:v.lon||"",
         telefon:v.telefon,
+        rozilik:consent.checked,
         website:v.website||"",
         t:Date.now()-current.opened
       };
