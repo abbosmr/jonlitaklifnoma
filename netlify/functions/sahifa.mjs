@@ -25,7 +25,14 @@ export default async (req, context) => {
     }
   }
   return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" },
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      // Tarmoq botlari (Telegram, WhatsApp) va oddiy mehmonlar turli sahifa oladi:
+      // Netlify keshi birining javobini ikkinchisiga bermasligi uchun saqlamaymiz.
+      "Cache-Control": "no-cache",
+      "Netlify-CDN-Cache-Control": "no-store",
+      "Vary": "User-Agent",
+    },
   });
 };
 
