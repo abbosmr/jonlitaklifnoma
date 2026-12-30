@@ -91,6 +91,18 @@ namunalar uchun ham, admin sahifasida tasdiqlangan taklifnomalar uchun ham avtom
 Telegram ko‘rinishni bir marta saqlab qo‘yadi. Taklifnoma tahrirlansa, rasm havolasi o‘zgaradi;
 eski xabardagi ko‘rinishni yangilash uchun Telegram'da **@WebpageBot** ga havolani yuboring.
 
+## Surat taklifnoma (video emas, rasm)
+
+Har bir taklifnoma uchun telefonga mos tik rasm (1080×1350 PNG) avtomatik chiziladi:
+ismlar, taklif matni, sana va soat, to‘yxona nomi va manzili, taklif qiluvchi oila.
+Rang dizaynga mos (qora-oltin, oq yoki oltin). Uni Telegram, WhatsApp yoki Instagram'da
+rasm sifatida yuborish mumkin.
+
+- Manzil: `/surat/<havola>.png` (ko‘rish), `/surat/<havola>.png?yukla=1` (yuklab olish).
+- `admin.html` da tasdiqlangan taklifnoma ostida **“Surat taklifnoma (PNG)”** tugmasi.
+- Mehmon sahifasining pastida **“Taklifnomani rasm sifatida saqlash”** tugmasi.
+- Kod: `netlify/functions/surat.mjs` va `netlify/lib/taklifnoma.mjs` dagi `suratTree`.
+
 ## Buyurtmalar qayerga tushadi?
 
 Mijoz “Yuborish” tugmasini bosganda ma’lumotlar **sizning shaxsiy Google Jadvalingizga**

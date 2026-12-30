@@ -300,6 +300,7 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
       <div class="divider" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><use id="e-orn" href="#i-rings"/></svg></div>
       <p style="font-family:var(--display);font-size:21px;font-style:italic;color:rgba(255,255,255,.8)">Sizni intiqlik bilan kutamiz!</p>
       <div class="names" id="e-names"></div>
+      <div class="btns" style="margin:22px 0 6px"><a class="btn btn-line" id="surat-dl" hidden>Taklifnomani rasm sifatida saqlash</a></div>
       <p class="made">Taklifnoma <a href="/" target="_blank" rel="noopener">Onlayn Taklifnoma</a> orqali yaratildi</p>
     </div>
   </section>
@@ -386,6 +387,7 @@ body.v-arch{--h-bg:var(--cream);--h-frame:transparent;--h-frame2:transparent;--h
   };
 
   function render(D){
+    if(!PREVIEW){var sd=document.getElementById("surat-dl");sd.href="/surat/"+slug+".png?yukla=1";sd.setAttribute("download","taklifnoma-"+slug+".png");sd.hidden=false;}
     var tur=TURLAR[D.tur]?D.tur:"nikoh", T=TURLAR[tur];
     var list=tur==="nikoh"?[D.kuyov,D.kelin]:tur==="sunnat"?[].concat(D.bolalar||[]):[D.nomi];
     list=list.map(function(x){return String(x||"").trim()}).filter(Boolean);

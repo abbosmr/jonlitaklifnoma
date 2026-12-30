@@ -194,3 +194,68 @@ export const FONT_FILES = [
   ["Montserrat", "montserrat-600.woff", 600, "normal"],
   ["Montserrat", "montserrat-700.woff", 700, "normal"],
 ];
+
+// ---------------- Surat taklifnoma (1080×1350, tik rasm) ----------------
+// Mehmonlarga rasm sifatida yuboriladigan taklifnoma: /surat/<havola>.png
+
+const SANA_SARLAVHA = { nikoh: "To‘y sanasi", sunnat: "To‘y sanasi", tadbir: "Bayram sanasi" };
+
+/** satori uchun tik (1080×1350) taklifnoma rasmi. D — taklifnoma ma'lumoti. */
+export function suratTree(D, info = describe(D)) {
+  const c = RANG[info.uslub] || RANG.dark;
+  const W = 1080, H = 1350;
+
+  // Ismlar: ikki ism — ustma-ust, "va" o'rtada; ko'p bola — vergul bilan
+  const longest = Math.max(1, ...info.names.map((n) => n.length));
+  const fs = longest <= 8 ? 150 : longest <= 12 ? 128 : longest <= 16 ? 108 : longest <= 22 ? 88 : 70;
+  const nameBlock = [];
+  if (info.tur === "nikoh" && info.names.length === 2) {
+    nameBlock.push(h("span", { fontFamily: "Great Vibes", fontSize: fs, color: c.name, lineHeight: 1.15 }, info.names[0]));
+    nameBlock.push(h("span", { fontFamily: "Cormorant", fontStyle: "italic", fontSize: 44, color: c.va, margin: "-6px 0" }, "va"));
+    nameBlock.push(h("span", { fontFamily: "Great Vibes", fontSize: fs, color: c.name, lineHeight: 1.15 }, info.names[1]));
+  } else {
+    const all = info.joined || "";
+    const f2 = nameSize(all) > fs ? fs : nameSize(all);
+    nameBlock.push(h("span", { fontFamily: "Great Vibes", fontSize: f2, color: c.name, lineHeight: 1.2, textAlign: "center", justifyContent: "center" }, all));
+  }
+
+  const matn = cut(String(D.matn || "").replace(/\s+/g, " ").trim(), 260);
+  const manzil = D.manzil || {};
+  const addr = cut(String(manzil.manzil || "").trim(), 80);
+  const oila = String(D.oila || "").trim();
+
+  const line = (w) => h("div", { width: w, height: 2, background: c.rule }, []);
+  const dot = h("div", { width: 10, height: 10, background: c.rule, transform: "rotate(45deg)", margin: "0 16px" }, []);
+  const ornament = h("div", { alignItems: "center", margin: "28px 0" }, [line(110), dot, line(110)]);
+
+  const sanaBlok = info.dateShort ? h("div", { flexDirection: "column", alignItems: "center" }, [
+    h("div", { fontFamily: "Montserrat", fontSize: 20, fontWeight: 700, letterSpacing: 6, color: c.kick, marginBottom: 12 },
+      (SANA_SARLAVHA[info.tur] || "Sana").toUpperCase()),
+    h("div", { fontFamily: "Montserrat", fontSize: 56, fontWeight: 600, letterSpacing: 8, color: c.date }, info.dateShort),
+    h("div", { fontFamily: "Cormorant", fontSize: 36, fontWeight: 600, color: c.date, marginTop: 8 },
+      [info.dateLong, info.time && `soat ${info.time}`].filter(Boolean).join(" · ")),
+  ]) : null;
+
+  const manzilBlok = info.venue || addr ? h("div", { flexDirection: "column", alignItems: "center", marginTop: 30, maxWidth: 860 }, [
+    info.venue ? h("div", { fontFamily: "Cormorant", fontSize: 42, fontWeight: 600, fontStyle: "italic", color: c.name, textAlign: "center" }, cut(info.venue, 50)) : null,
+    addr ? h("div", { fontFamily: "Montserrat", fontSize: 21, fontWeight: 600, letterSpacing: 1, color: c.muted, marginTop: 6, textAlign: "center" }, addr) : null,
+  ].filter(Boolean)) : null;
+
+  return h("div", { width: W, height: H, background: c.bg, alignItems: "center", justifyContent: "center", position: "relative" }, [
+    h("div", { position: "absolute", top: 34, left: 34, right: 34, bottom: 34, border: `2px solid ${c.frame}` }, []),
+    h("div", { position: "absolute", top: 48, left: 48, right: 48, bottom: 48, border: `1px solid ${c.frame2}` }, []),
+    h("div", { flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 110px", width: W }, [
+      h("div", { fontFamily: "Montserrat", fontSize: 24, fontWeight: 700, letterSpacing: 9, color: c.kick, marginBottom: 18, textAlign: "center" }, info.kick.toUpperCase()),
+      h("div", { flexDirection: "column", alignItems: "center", justifyContent: "center" }, nameBlock),
+      info.izoh ? h("div", { fontFamily: "Cormorant", fontStyle: "italic", fontSize: 34, color: c.va, marginTop: 8 }, cut(String(info.izoh), 60)) : null,
+      ornament,
+      matn ? h("div", { fontFamily: "Cormorant", fontSize: 31, fontWeight: 600, color: c.date, textAlign: "center", lineHeight: 1.4, marginBottom: 34, justifyContent: "center" }, matn) : null,
+      sanaBlok,
+      manzilBlok,
+      oila ? h("div", { flexDirection: "column", alignItems: "center", marginTop: 38 }, [
+        h("div", { fontFamily: "Cormorant", fontStyle: "italic", fontSize: 26, color: c.muted }, "Hurmat bilan,"),
+        h("div", { fontFamily: "Great Vibes", fontSize: 54, color: c.name, marginTop: 2 }, cut(oila, 34)),
+      ]) : null,
+    ].filter(Boolean)),
+  ]);
+}

@@ -360,6 +360,8 @@ dd{margin:0;word-break:break-word}
       var phone=String(r.telefon).replace(/\D/g,"");
       var wa=el("a","btn btn-gold","WhatsApp’da yuborish");wa.href="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);wa.target="_blank";wa.rel="noopener";
       var tg=el("a","btn btn-gold","Telegram’da yuborish");tg.href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent("Assalomu alaykum! Taklifnomangiz tayyor.");tg.target="_blank";tg.rel="noopener";
+      var img=el("a","btn btn-dark","Surat taklifnoma (PNG)");img.href=location.origin+"/surat/"+r.havola+".png?v="+Date.now().toString(36)+"&yukla=1";img.target="_blank";img.rel="noopener";
+      img.title="Video emas — mehmonlarga rasm sifatida yuboriladigan taklifnoma";
       var ed=el("button","btn btn-ghost","Tahrirlash");ed.type="button";ed.addEventListener("click",function(){openId=r.id;render()});
       var off=el("button","btn btn-ghost danger","Havolani o‘chirish");off.type="button";
       off.addEventListener("click",function(){
@@ -367,7 +369,7 @@ dd{margin:0;word-break:break-word}
         off.disabled=true;
         call({action:"unpublish",id:r.id}).then(function(){r.tkHolat="O‘chirilgan";render()}).catch(function(e){off.disabled=false;alert("Xato: "+e.message)});
       });
-      [cp,wa,tg,ed,off].forEach(function(b){acts.appendChild(b)});
+      [cp,img,wa,tg,ed,off].forEach(function(b){acts.appendChild(b)});
       box.appendChild(acts);
       return box;
     }
